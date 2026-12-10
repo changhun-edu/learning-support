@@ -28,7 +28,51 @@ button{font-family:inherit}
 .toprole{display:flex;gap:4px}
 .toprole button{border:0;background:none;font-size:13px;font-weight:600;color:var(--ink2);padding:6px 8px;border-radius:8px;cursor:pointer}
 .toprole button:hover,.toprole button.on{background:#ebe7dd;color:var(--ink)}
-@media (max-width:600px){.toprole{display:none}.logo small{display:none}}
+.top .wrap>div.tr{display:flex;align-items:center;gap:6px}
+.srbtn{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:10px;height:34px;padding:0 10px;font:inherit;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer}
+.srbtn .ico{width:17px;height:17px}
+.srbtn kbd{font:inherit;font-size:11px;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--ink3);background:#faf8f3}
+.srbtn:hover{border-color:var(--teal);color:var(--teal)}
+@media (max-width:600px){.toprole{display:none}.logo small{display:none}.srbtn kbd,.srbtn span{display:none}.srbtn{width:38px;justify-content:center;padding:0}}
+.homesr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;margin:4px 0 18px;cursor:pointer;font:inherit;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.homesr:hover{border-color:var(--teal)}
+.homesr .ico{width:20px;height:20px;color:var(--teal);flex:none}
+.homesr b{font-size:16px;color:var(--ink)} .homesr em{font-style:normal;font-size:13px;color:var(--ink3);margin-left:auto}
+@media (max-width:560px){.homesr{flex-wrap:wrap}.homesr em{margin-left:30px;width:100%}}
+.srov{position:fixed;inset:0;z-index:60;background:rgba(29,42,44,.38);display:none;padding:7vh 14px 14px}
+.srov.on{display:block}
+.srbox{max-width:680px;margin:0 auto;background:var(--paper);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.25);display:flex;flex-direction:column;max-height:84vh;overflow:hidden}
+.srhead{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);background:#fff}
+.srhead .ico{width:20px;height:20px;color:var(--teal);flex:none}
+.srhead input{flex:1;min-width:0;border:0;font:inherit;font-size:18px;outline:none;background:none;color:var(--ink)}
+.srhead input::-webkit-search-cancel-button{display:none}
+.srx{border:0;background:#f1eee6;border-radius:8px;height:32px;padding:0 10px;font:inherit;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer;flex:none}
+.srres{overflow:auto;padding:4px 14px 18px;overscroll-behavior:contain}
+.srg h4{font-size:12px;color:var(--ink3);margin:14px 4px 4px;font-weight:800;letter-spacing:.02em}
+.sri{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid transparent;background:#fff;border-radius:12px;padding:10px 12px;margin:5px 0;cursor:pointer;font:inherit;color:var(--ink)}
+.sri:hover,.sri.on{border-color:var(--teal)}
+.sri .bx{flex:1;min-width:0}
+.sri .tt{display:block;font-weight:700;font-size:15px;line-height:1.4}
+.sri .ds{display:block;font-size:13px;color:var(--ink2);margin-top:2px;line-height:1.5}
+.sri .rl{font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;flex:none;margin-top:2px;white-space:nowrap}
+.rl.r-teacher{background:var(--teal-l);color:var(--teal)} .rl.r-coord{background:var(--indigo-l);color:var(--indigo)} .rl.r-admin{background:var(--plum-l);color:var(--plum)} .rl.r-parent{background:var(--coral-l);color:var(--coral)} .rl.cal{background:var(--amber-l);color:#8a5d10} .rl.etc{background:#efece4;color:var(--ink2)}
+.sri .vd{display:inline-block;font-size:12px;font-weight:800;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
+.vd.a{background:var(--teal-l);color:var(--teal)} .vd.n{background:var(--red-l);color:var(--red)} .vd.c{background:var(--amber-l);color:#8a5d10}
+.srres mark{background:#fde7a6;color:inherit;border-radius:3px;padding:0 1px}
+.sra{background:#fff;border:1.5px solid var(--teal);border-radius:14px;padding:12px 14px;margin:10px 0 4px}
+.sra .k{font-size:12px;font-weight:800;color:var(--teal)}
+.sra .v{font-size:17px;font-weight:800;margin:4px 0;line-height:1.45}
+.sra .v small{font-size:13px;font-weight:600;color:var(--ink2)}
+.sra .btn{margin-top:6px}
+.srempty{padding:18px 4px;color:var(--ink2);font-size:14px}
+.srchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.srchips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink)}
+.srchips button:hover{border-color:var(--teal);color:var(--teal)}
+.srfoot{font-size:12px;color:var(--ink3);padding:8px 14px;border-top:1px solid var(--line);background:#fff}
+@media (max-width:600px){.srov{padding:0}.srbox{max-height:none;height:100%;border-radius:0}.srfoot{display:none}}
+.srflash{animation:srf 2.2s ease}
+@keyframes srf{0%,40%{background:#fde7a6;box-shadow:0 0 0 6px #fde7a6}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+@media print{.srbtn,.srov,.homesr{display:none!important}}
 /* common */
 main{padding:22px 0 60px;min-height:70vh}
 h1{font-size:26px;line-height:1.35;letter-spacing:-.03em;margin:6px 0 10px}
@@ -360,6 +404,119 @@ label.f{display:block;font-weight:700;font-size:14.5px;margin:12px 0 4px}
 .csum .btn{flex:none}
 .cnote{font-size:13px;color:var(--ink3);margin:8px 2px 0}
 @media (max-width:560px){.stbl td,.stbl th{padding:7px 4px}.stbl input{width:58px}.vb{flex-direction:column;align-items:flex-start;gap:2px}.stbl .tg{display:block;width:max-content;margin:2px 0 0}}
+/* ---- 인포그래픽 ---- */
+.ig{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0}
+.ig>h3:first-child{margin-top:0}
+.igcap{font-size:12.5px;color:var(--ink3);margin:8px 0 0;line-height:1.5}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 기간 막대(간트) */
+.dg{--lw:104px;position:relative;font-size:13px}
+.dg .dgr{display:grid;grid-template-columns:var(--lw) 1fr;align-items:center;min-height:30px}
+.dg .dgr+.dgr{border-top:1px dashed #efece4}
+.dg .ln{font-size:13px;font-weight:700;color:var(--ink2);padding-right:8px;line-height:1.3}
+.dg .trk{position:relative;height:30px}
+.dg .hd .trk{height:22px}
+.dg .ml em{font-style:normal}
+.dg .ml{position:absolute;top:2px;font-size:11.5px;font-weight:700;color:var(--ink3);padding-left:4px;white-space:nowrap}
+.dg .lay{position:absolute;top:0;bottom:0;left:var(--lw);right:0;pointer-events:none}
+.dg .gl{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.dg .now{position:absolute;top:0;bottom:0;border-left:2px solid var(--coral);z-index:3}
+.dg.hn{padding-bottom:20px}
+.dg .now span{position:absolute;bottom:0;left:0;transform:translateX(-50%);font-size:10.5px;font-weight:800;color:#fff;background:var(--coral);padding:1px 5px;border-radius:5px;white-space:nowrap}
+.dg .mk{position:absolute;top:0;bottom:0;border-left:2px dashed var(--red);z-index:2}
+.dg .mk span{position:absolute;top:2px;right:4px;font-size:11px;font-weight:800;color:var(--red);white-space:nowrap;background:#fff;padding:0 3px}
+.dg i{position:absolute;top:5px;height:20px;border-radius:6px;font-style:normal;color:#fff;font-size:11.5px;font-weight:800;line-height:20px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:1;min-width:6px}
+.dg i.pt{width:12px;height:12px;top:9px;border-radius:2px;transform:translateX(-6px) rotate(45deg);padding:0;min-width:0}
+.c-ev{background:var(--indigo)} .c-dx{background:var(--teal)} .c-sel{background:var(--coral)} .c-up{background:var(--amber)} .c-rep{background:var(--plum)}
+.c-on{background:repeating-linear-gradient(135deg,#f3e2bb 0 5px,#e9cf94 5px 10px)!important;color:#7a5410!important}
+.dglg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--ink2);margin-top:10px}
+.dglg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+/* 수업 방식 카드 */
+.cscale{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:12.5px;font-weight:800;margin:2px 2px 10px}
+.cscale .l{color:var(--teal)} .cscale .r{color:var(--red)}
+.cscale i{height:8px;border-radius:999px;background:linear-gradient(90deg,var(--teal),#e4c39c 40%,var(--red));position:relative}
+.cscale i:after{content:'';position:absolute;right:-6px;top:50%;transform:translateY(-50%);border-left:9px solid var(--red);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.cmode{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cm{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 9px 12px;display:flex;flex-direction:column;gap:6px}
+.cm svg{width:100%;height:auto;display:block;background:#faf8f3;border-radius:10px}
+.cm b{font-size:14.5px;line-height:1.3}
+.cm p{margin:0;font-size:13px;color:var(--ink2);line-height:1.55}
+.cb{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;align-self:flex-start}
+.cb.ok{background:var(--teal-l);color:var(--teal)} .cb.need{background:var(--red-l);color:var(--red)}
+/* 예산 */
+.bchart svg{width:100%;height:auto;display:block}
+.stack{display:flex;height:28px;border-radius:8px;overflow:hidden;margin:10px 0 6px;background:#eee}
+.stack>span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;min-width:0}
+.stack .s1{background:var(--teal)} .stack .s2{background:var(--amber)} .stack .s3{background:#b9b3a6}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* 통합진단 갈래 */
+.dxf .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dxf .tool{border:1px dashed #cfc9bb;border-radius:12px;padding:9px 10px;font-size:12.5px;background:#faf8f3;color:var(--ink2);line-height:1.5}
+.dxf .tool b{display:block;font-size:13.5px;color:var(--ink)}
+.dxf .hub{margin:0 auto;max-width:440px;text-align:center;background:var(--indigo-l);border:1.5px solid var(--indigo);border-radius:14px;padding:10px 14px}
+.dxf .hub b{display:block;font-size:16px;color:var(--indigo)}
+.dxf .hub span{font-size:13px;color:var(--ink2)}
+.dxf .conn{display:block;width:100%;height:30px}
+.dxf .one{text-align:center;font-size:12.5px;font-weight:800;color:var(--coral);margin:0 0 6px}
+.dxf .br{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bc{border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:12px;padding:10px 11px;background:#fff;font-size:13px;color:var(--ink2);line-height:1.5}
+.bc.b2{border-top-color:var(--amber)} .bc.b3{border-top-color:var(--plum)}
+.bc b{display:block;font-size:15.5px;color:var(--ink)}
+.bc .who{font-size:12px;font-weight:700;color:var(--ink3);display:block;margin-bottom:6px}
+.bc .num{display:inline-block;background:#f3f0e8;border-radius:7px;padding:2px 7px;font-weight:800;color:var(--ink);font-size:12.5px;margin:0 4px 4px 0}
+.bc ul{margin:4px 0 0;padding-left:16px} .bc li{margin:2px 0}
+.dxf .arrm{display:none;text-align:center;color:var(--ink3);font-size:18px;line-height:1;margin:6px 0}
+/* 좌석·정족수 */
+.seats svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
+.qbar{display:flex;gap:4px;margin:6px 0 2px;flex-wrap:wrap}
+.qbar span{flex:1 1 0;min-width:22px;height:26px;border-radius:6px;background:#efece4;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:var(--ink3)}
+.qbar span.on{background:var(--teal);color:#fff}
+.qbar span.need{box-shadow:inset 0 0 0 2px var(--coral)}
+.qrow{margin-top:12px} .qrow .t{font-size:13px;font-weight:700;color:var(--ink2)}
+/* 게이지 */
+.gauge{position:relative;height:30px;border-radius:8px;overflow:hidden;display:flex;margin:22px 0 4px}
+.gauge .ok{background:var(--teal-l)} .gauge .ng{background:var(--red-l)}
+.gauge .lim{position:absolute;top:-2px;bottom:0;border-left:2px dashed var(--red)}
+.gauge .pin{position:absolute;top:3px;bottom:3px;width:8px;border-radius:4px;transform:translateX(-4px);background:var(--ink)}
+.gscale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink3);font-weight:700}
+/* 진행 막대 */
+.tprog{position:relative;height:14px;border-radius:999px;background:#efece4;margin:30px 0 6px}
+.tprog .fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#9cc9c4,var(--teal))}
+.tprog .tk{position:absolute;top:18px;font-size:11.5px;color:var(--ink3);font-weight:700;transform:translateX(-50%);white-space:nowrap}
+.tprog .tk:before{content:'';position:absolute;left:50%;top:-20px;height:14px;border-left:1px solid #fff}
+.tprog .me{position:absolute;top:-26px;transform:translateX(-50%);font-size:11px;font-weight:800;color:#fff;background:var(--coral);padding:1px 6px;border-radius:5px;white-space:nowrap}
+.tprog .me:after{content:'';position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);border-top:5px solid var(--coral);border-left:5px solid transparent;border-right:5px solid transparent}
+/* 유형 카드 */
+.tcards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;color:var(--ink2);line-height:1.55;display:flex;flex-direction:column;gap:4px}
+.tcard .ty{font-size:12px;font-weight:800;color:var(--indigo)}
+.tcard b{font-size:15.5px;color:var(--ink)}
+.tcard .bn{font-size:22px;font-weight:800;color:var(--teal);letter-spacing:-.02em;line-height:1.2;margin:4px 0}
+.tcard .bn small{font-size:12px;color:var(--ink3);font-weight:700;margin-left:4px}
+/* 1년 고리 */
+.cyc svg{width:100%;max-width:430px;height:auto;display:block;margin:0 auto}
+/* 결과 막대 */
+.rbars svg{width:100%;height:auto;display:block}
+/* 생활 카드 */
+.hcards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.hc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2);line-height:1.55}
+.hc .ic{width:38px;height:38px;border-radius:12px;background:var(--coral-l);color:var(--coral);display:flex;align-items:center;justify-content:center}
+.hc .ic svg{width:22px;height:22px}
+.hc b{font-size:15.5px;color:var(--ink)}
+.ten{display:inline-flex;align-items:center;gap:8px;background:var(--coral-l);color:var(--coral);font-weight:800;border-radius:999px;padding:6px 14px;font-size:14px}
+/* 판정 미니 막대 */
+.mb{position:relative;display:inline-block;width:78px;height:7px;border-radius:99px;background:#efece4;vertical-align:middle;margin-left:2px}
+.mb>span{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.vb.ok .mb>span{background:var(--teal)} .vb.no .mb>span{background:var(--red)}
+.mb>em{position:absolute;top:-3px;bottom:-3px;border-left:2px solid var(--ink);font-style:normal}
+@media (max-width:640px){
+ .cmode{grid-template-columns:1fr 1fr}
+ .dxf .tools,.dxf .br,.tcards{grid-template-columns:1fr}
+ .dxf .conn{display:none} .dxf .arrm{display:block} .dxf .hub{max-width:none}
+ .hcards{grid-template-columns:1fr 1fr}
+ .dg{--lw:74px} .dg.dense .ml em{display:none} .dg .ln{font-size:12px} .dg .ml{font-size:10px;padding-left:2px} .dg i{font-size:10.5px;padding:0 4px}
+}
 .result{border-radius:14px;padding:14px 16px;margin:12px 0;font-weight:600}
 .res-hi{background:var(--red-l);border:1px solid #efc3ba}
 .res-mid{background:var(--amber-l);border:1px solid #ecd6a8}
@@ -460,14 +617,22 @@ body.has-stick #licBtn{bottom:78px}
       <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="17" width="8" height="11" rx="2" fill="#1f6f6a"/><rect x="11" y="10" width="8" height="18" rx="2" fill="#3b5ba5"/><rect x="20" y="3" width="8" height="25" rx="2" fill="#c4553d"/></svg>
       학습지원 한눈에<small>2026 기준</small>
     </button>
-    <nav class="toprole" aria-label="입장별 바로가기">
+    <div class="tr"><nav class="toprole" aria-label="입장별 바로가기">
       <button data-go="r-teacher">담임교사</button>
       <button data-go="r-coord">담당교원</button>
       <button data-go="r-admin">관리자</button>
       <button data-go="r-parent">학부모</button>
     </nav>
+    <button class="srbtn" id="srBtn" aria-label="사이트 검색 (단축키 /)"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span>검색</span><kbd>/</kbd></button></div>
   </div>
 </header>
+<div class="srov" id="srOv" role="dialog" aria-modal="true" aria-label="사이트 검색">
+  <div class="srbox">
+    <div class="srhead"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input id="srIn" type="search" autocomplete="off" placeholder="예: 풀아웃, 쑥쑥2, 향상도 일정, 24학급" aria-label="검색어" aria-controls="srRes"><button class="srx" id="srX">닫기</button></div>
+    <div class="srres" id="srRes" aria-live="polite"></div>
+    <div class="srfoot">↑↓ 고르기 · Enter 이동 · Esc 닫기 · 검색어는 저장하지 않습니다</div>
+  </div>
+</div>
 
 <main class="wrap" id="app"></main>
 
@@ -580,6 +745,7 @@ function go(id, push=true){
   window.scrollTo(0,0);
 }
 window.addEventListener('popstate', e=>{
+  if(typeof SR!=='undefined' && SR.open){ SR.hide(); return; }
   const s = e.state || {};
   if(s.guard){ history.pushState({v:'home'}, '', location.pathname + location.search); go('home', false); return; }
   go(s.v || 'home', false);
@@ -615,6 +781,7 @@ VIEWS.home = ()=>`
   <h1>아이가 어디서 멈췄는지 찾고,<br>누가 무엇을 도울지 정합니다</h1>
   <p class="lead">관찰로 시작해 공식 진단 도구로 확인하고, 학교 안팎의 지원으로 잇는 과정을 입장별로 정리했습니다.</p>
 </section>
+<button class="homesr" id="homeSr"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><b>무엇이든 찾아보세요</b><em>예: 풀아웃 동의, 쑥쑥2 기준점수, 향상도 일정</em></button>
 <div class="roles">
   ${Object.entries(ROLES).map(([id,r])=>`<button class="role ${r.cls}" data-go="${id}"><div class="k">${r.name}</div><div class="t">${r.t}</div><div class="d">${r.d}</div></button>`).join('')}
 </div>
@@ -964,21 +1131,44 @@ AFTER.observe = ()=>{ renderPre(); renderQs(); };
 
 /* ---------- 학년별 경로 ---------- */
 let pathG = 1;
+/* ---------- 인포그래픽 공용: 기간 막대 ---------- */
+const ymd = d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function DG(start, end, lanes, o={}){
+  const t=x=>+new Date(x+'T00:00:00'), S=t(start), E=t(end)+86400000;
+  const p=(x,endOf)=>Math.max(0,Math.min(100,((t(x)+(endOf?86400000:0))-S)/(E-S)*100));
+  const months=[]; let d=new Date(start+'T00:00:00'); d.setDate(1);
+  while(+d<E){ months.push(ymd(d)); d.setMonth(d.getMonth()+1); }
+  const ml = months.map(m=>{ const mm=+m.slice(5,7); return `<span class="ml" style="left:${p(m<start?start:m)}%">${mm===1&&o.yr?`<em>${m.slice(2,4)}.</em>`:''}${mm}<em>월</em></span>`; }).join('');
+  const gl = months.map(m=>m>start?`<span class="gl" style="left:${p(m)}%"></span>`:'').join('');
+  const today = ymd(new Date());
+  const now = (o.today && today>=start && today<=end) ? `<span class="now" style="left:${(p(today)+p(today,1))/2}%"><span>오늘</span></span>` : '';
+  const mk = (o.marks||[]).map(([x,l])=>`<span class="mk" style="left:${p(x,1)}%"><span>${l}</span></span>`).join('');
+  const rows = lanes.map(([lab,segs])=>`<div class="dgr"><span class="ln">${lab}</span><div class="trk">${segs.map(([a,b,c,tx])=>a===b&&!tx?`<i class="pt ${c}" style="left:${(p(a)+p(a,1))/2}%" title="${lab}"></i>`:`<i class="${c}" style="left:${p(a)}%;width:${Math.max(p(b,1)-p(a),1.2)}%" title="${tx||lab}">${tx||''}</i>`).join('')}</div></div>`).join('');
+  return `<div class="dg${now?' hn':''}${months.length>6?' dense':''}" aria-hidden="true"><div class="dgr hd"><span></span><div class="trk">${ml}</div></div>${rows}<div class="lay">${gl}${now}${mk}</div></div>${o.sr?`<p class="sr">${o.sr}</p>`:''}`;
+}
+const MR = (a,b,c,tx)=>{ const y=m=>m>=3?YEAR:YEAR+1, last=(yy,m)=>new Date(yy,m,0).getDate();
+  return [`${y(a)}-${String(a).padStart(2,'0')}-01`, `${y(b)}-${String(b).padStart(2,'0')}-${last(y(b),b)}`, c, tx]; };
+const DGLEG = list=>`<div class="dglg">${list.map(([c,l])=>`<span><b class="${c}"></b>${l}</span>`).join('')}</div>`;
+
+/* ---------- 학년별 흐름 ---------- */
 const PATHS = {
   1:{t:'1학년: 한글 익힘 수준 진단', steps:[
     ['3~4월','입학 초 적응을 살피며 관찰','학년도 시작 2개월 이내 지원협의회에서 학습지원대상학생 선정. 입학 초에는 관찰·면담 중심으로 판단합니다.'],
     ['7~9월','한글 익힘 수준진단 1차','교과서 활동과 「한글 또박또박」으로 1학년 전체를 진단합니다. 미해득 학생은 「찬찬한글」로 맞춤 지도.'],
     ['12월','한글 익힘 수준진단 2차·결과 보고','1~2학년 한글 진단 결과를 보고합니다.']],
+    bars:[['관찰·선정',[MR(3,4,'c-sel')]],['한글 진단 1차',[MR(7,9,'c-dx')]],['2차·결과 보고',[MR(12,12,'c-rep')]]],
     tools:'사회·정서역량검사(교사용·부모용), 느린 학습자 선별 체크리스트, 읽기 학습 특성 체크리스트(지도 3개월 이후)', extra:`${T.y27} 2027 기초학력선도학교 계획에서는 1학년 1학기 풀아웃 수업을 하지 않도록 했습니다.`},
   2:{t:'2학년: 한글 또박또박 진단', steps:[
     ['3.4.~4.17.','한글 익힘 수준진단 (진단이 필요한 학생)','「한글 또박또박」으로 진단하며, 결과는 해득 완성·해득 보충·미해득으로 나옵니다. 포털에는 2학년용 읽기·쓰기, 셈하기 검사(튼튼형)도 있습니다.'],
     ['4월','지원협의회에서 선정','진단 결과, 관찰, 면담을 종합합니다.'],
     ['12월','2차 진단·결과 보고','보충·미해득 학생의 변화를 확인합니다.']],
+    bars:[['한글 진단',[MR(3,4,'c-dx')]],['선정',[MR(3,4,'c-sel')]],['2차·결과 보고',[MR(12,12,'c-rep')]]],
     tools:'사회·정서역량검사, 학습역량검사(2학년부터), 느린 학습자·읽기 학습 특성 체크리스트'},
   3:{t:'3학년: 자율평가 → 기초학습(3R\'s) 진단', steps:[
     ['3월','통합형 맞춤형 학업성취도 자율평가','문해력·수리력을 1~2학년 범위로 봅니다. 1수준 학생은 3R\'s 진단을 생략할 수 있습니다.'],
     ['3.4.~4.17.','기초학습(3R\'s) 진단: 탄탄1 또는 탄탄2','읽기·쓰기·셈하기, 1~2학년 교육과정 범위. 도달 기준점수는 3월 20일 무렵 안내됩니다.'],
     ['연중 상시','3R\'s 향상도 검사','미도달 영역만 검사합니다. 6·9월은 탄탄형(진단 때와 다른 형), 12월은 쑥쑥형. 한 번 도달하면 이후 3R\'s 향상도는 하지 않고 보정지도는 학년말까지 이어 갑니다.']],
+    bars:[['자율평가',[MR(3,3,'c-ev')]],["3R's 진단",[MR(3,4,'c-dx')]],['선정',[MR(3,4,'c-sel')]],["3R's 향상도",[MR(5,12,'c-up c-on','연중 상시')]]],
     tools:'사회·정서역량검사, 학습역량검사, 느린 학습자·읽기 학습 특성 체크리스트'},
   4:null,5:null,6:null
 };
@@ -987,6 +1177,7 @@ const P456 = g=>({t:`${g}학년: 자율평가 → 3R's 또는 교과학습 진�
   ['3.4.~4.17.','진단이 필요한 학생 진단','기초학습(3R\'s): 쑥쑥1 또는 쑥쑥2(1~3학년 범위). 교과학습(국어·수학): ① 진단활동 ② 학교 자체 검사지 ③ 포털 진단검사(G형 권장) 중 선택, ③안 권장.'],
   ['6월·9월·12월','교과학습 향상도 검사 A·B·C형','1·2차에서 도달해도 3차(12월)까지 실시하고, 최종 도달 여부는 3차로 판정합니다. 2026년 2차는 9.18.~10.15.에 했습니다.'],
   ['연중 상시','3R\'s 향상도 검사','미도달 영역만, 진단 때와 다른 검사형으로 실시합니다.']],
+  bars:[['자율평가',[MR(3,3,'c-ev')]],['진단',[MR(3,4,'c-dx')]],['선정',[MR(3,4,'c-sel')]],['교과 향상도 1·2·3차',[MR(6,6,'c-up',' '),[`${YEAR}-09-18`,`${YEAR}-10-15`,'c-up',' '],MR(12,12,'c-up',' ')]],["3R's 향상도",[MR(5,12,'c-up c-on','연중 상시')]]],
   tools:'사회·정서역량검사, 학습역량검사, 학습유형·학습저해요인 진단검사·정서행동환경검사(EBEQ), 느린 학습자·읽기 학습 특성 체크리스트'});
 VIEWS.path = ()=>page('path','우리 반 학년이면 무엇을 하나요?','학년을 고르면 진단과 향상도 검사 흐름이 나옵니다. 날짜는 광주 2026학년도 예시입니다.',
   `<div class="seg" id="gsel">${[1,2,3,4,5,6].map(g=>`<button data-g="${g}" class="${g===pathG?'on':''}">${g}학년</button>`).join('')}</div><div id="gbody"></div>
@@ -996,7 +1187,7 @@ VIEWS.path = ()=>page('path','우리 반 학년이면 무엇을 하나요?','학
 VIEWS.path.role='r-teacher';
 AFTER.path = ()=>{
   const draw=()=>{ const p = PATHS[pathG]||P456(pathG);
-    $('#gbody').innerHTML = `<h2>${p.t}</h2><ol class="steps">${p.steps.map(([w,h,d])=>`<li><b class="h">${h}</b><span class="pill">${w}</span><p style="margin:4px 0 0">${d}</p></li>`).join('')}</ol>
+    $('#gbody').innerHTML = `<h2>${p.t}</h2><div class="ig"><h3>한눈에 보는 1년</h3>${DG(`${YEAR}-03-01`,`${YEAR+1}-02-28`,p.bars,{today:1,yr:1,sr:p.steps.map(x=>x[0]+' '+x[1]).join(', ')})}${DGLEG([['c-ev','자율평가'],['c-dx','진단'],['c-sel','선정'],['c-up','향상도'],['c-rep','결과 보고']])}<p class="igcap">광주 ${YEAR}학년도 예시입니다. 칸 하나가 한 달이고, 빗금은 연중 상시입니다.</p></div><ol class="steps">${p.steps.map(([w,h,d])=>`<li><b class="h">${h}</b><span class="pill">${w}</span><p style="margin:4px 0 0">${d}</p></li>`).join('')}</ol>
     <div class="card"><b>함께 쓸 수 있는 정의적 영역 도구(포털)</b><p style="margin:4px 0 0">${p.tools}</p></div>${p.extra?`<p class="muted">${p.extra}</p>`:''}`; };
   document.querySelectorAll('#gsel button').forEach(b=>b.onclick=()=>{ pathG=+b.dataset.g; document.querySelectorAll('#gsel button').forEach(x=>x.classList.toggle('on',x===b)); draw(); });
   draw();
@@ -1004,7 +1195,13 @@ AFTER.path = ()=>{
 
 /* ---------- 선정 절차 ---------- */
 VIEWS.select = ()=>page('select','학습지원대상학생 선정 절차','학교의 장이 기초학력을 갖추지 못했다고 판단해 선정한 학생이 학습지원대상학생입니다(기초학력 보장법 제2조).',
-  `<ol class="steps">
+  `<div class="ig"><h3>학년도 첫 두 달</h3>${DG(`${YEAR}-03-01`,`${YEAR}-05-31`,[
+    ['진단활동',[[`${YEAR}-03-01`,`${YEAR}-03-31`,'c-dx','한 달 이상']]],
+    ['요인 분석',[[`${YEAR}-03-16`,`${YEAR}-04-15`,'c-ev','관찰·면담·검사']]],
+    ['협의회 선정',[[`${YEAR}-04-01`,`${YEAR}-04-30`,'c-sel','심의·선정']]],
+    ['추가 선정',[[`${YEAR}-05-01`,`${YEAR}-05-31`,'c-sel c-on','필요하면 수시']]]],
+    {marks:[[`${YEAR}-04-30`,'2개월 이내']],sr:'3월 한 달 이상 진단활동, 4월 말까지 지원협의회에서 선정, 그 뒤 필요하면 추가 선정'})}<p class="igcap">학년도 시작일(3.1.)부터 2개월 이내에 선정합니다. 칸의 위치는 대략적인 시기입니다.</p></div>
+  <ol class="steps">
    <li><b class="h">진단활동</b>맞춤형 학업성취도 자율평가, 기초학력 진단검사, 교사의 관찰과 면담. 진단검사는 지필평가·관찰·면담 등으로 실시합니다(시행령 제6조).</li>
    <li><b class="h">학습저해 요인 분석</b><b>인지, 심리·정서, 행동, 환경</b> 요인을 살핍니다. 포털의 정의적 영역 검사 도구와 관찰·면담 결과를 활용합니다.</li>
    <li><b class="h">지원협의회 심의·선정</b>학년도 시작일부터 <b>2개월 이내</b>에 선정합니다. 필요하면 그 뒤에도 추가 선정할 수 있습니다(시행령 제7조). 개별·방과후 지원을 위한 보호자 동의 여부도 이때 확인합니다.</li>
@@ -1017,14 +1214,26 @@ VIEWS.select = ()=>page('select','학습지원대상학생 선정 절차','학�
 VIEWS.select.role='r-teacher';
 
 /* ---------- 동의 ---------- */
-const CONSENT_TABLE = `<div class="tbl"><table><tr><th>수업 방식</th><th>무엇인가요</th><th>보호자 동의</th></tr>
-<tr><td><b>협력수업(일반지원)</b></td><td>담임과 전담교(강)사가 함께 들어가 반 전체가 수업에 참여하도록 돕습니다. 특정 학생만 따로 지원하는 것이 아닙니다.</td><td>필요 없음</td></tr>
-<tr><td><b>개별지원</b></td><td>수업 중에 도움이 필요한 학생 곁에서 개별적으로 지도합니다.</td><td><b>필수</b></td></tr>
-<tr><td><b>풀아웃(수업 중 개별지도)</b></td><td>수업 시간에 교실 밖 별도 공간에서 개별 또는 모둠으로 지도합니다.</td><td><b>필수</b></td></tr>
-<tr><td><b>방과후 개별지도</b></td><td>수업이 끝난 뒤 개별 또는 소그룹(1:4 안팎)으로 지도합니다.</td><td><b>필수</b></td></tr></table></div>`;
+const PPL = (x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><path d="M${x-r*1.45} ${y+r*2.7}Q${x} ${y+r*0.7} ${x+r*1.45} ${y+r*2.7}Z" fill="${c}"/>`;
+const ROOM = (x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#fff" stroke="#d9d4c8" stroke-width="1.5"/>`;
+const STU = '#c9c3b5', TCH = '#1f6f6a', HI = '#c4553d';
+const CM_SVG = {
+ co: `${ROOM(8,8,144,84)}<rect x="46" y="14" width="68" height="5" rx="2" fill="#d9d4c8"/>${PPL(62,30,5.5,TCH)}${PPL(98,30,5.5,TCH)}${[32,60,88,116,32,60,88,116].map((x,i)=>PPL(x+6,i<4?58:76,4,STU)).join('')}`,
+ ind:`${ROOM(8,8,144,84)}<rect x="46" y="14" width="68" height="5" rx="2" fill="#d9d4c8"/>${PPL(80,30,5.5,TCH)}${[32,60,88,32,60,88].map((x,i)=>PPL(x+6,i<3?58:76,4,STU)).join('')}${PPL(120,64,4,HI)}${PPL(136,58,5,TCH)}`,
+ out:`${ROOM(6,8,94,84)}<rect x="30" y="14" width="46" height="5" rx="2" fill="#d9d4c8"/>${PPL(53,30,5.5,TCH)}${[24,48,72,24,48,72].map((x,i)=>PPL(x+6,i<3?58:76,4,STU)).join('')}<path d="M98 50 H116" stroke="${HI}" stroke-width="2.5" marker-end="url(#ah)" fill="none"/>${ROOM(120,30,34,46)}${PPL(130,46,4.5,TCH)}${PPL(144,52,4,HI)}`,
+ after:`<circle cx="36" cy="44" r="22" fill="#fff" stroke="#d9d4c8" stroke-width="2"/><path d="M36 44V30M36 44l10 6" stroke="${TCH}" stroke-width="2.5" stroke-linecap="round"/><text x="36" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7b8a8c">수업 뒤</text>${ROOM(70,14,82,76)}<rect x="88" y="52" width="46" height="18" rx="4" fill="#efe8da"/>${PPL(111,26,5.5,TCH)}${[92,106,120,134].map(x=>PPL(x-2,74,4,HI)).join('')}`
+};
+const CONSENT_TABLE = `<svg width="0" height="0" style="position:absolute"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="${HI}"/></marker></defs></svg>
+<div class="cscale"><span class="l">반 전체와 함께</span><i></i><span class="r">따로 지도할수록 동의 필요</span></div>
+<div class="cmode">${[
+ ['co','협력수업(일반지원)','ok','동의 필요 없음','담임과 전담교(강)사가 함께 들어가 반 전체가 수업에 참여하도록 돕습니다. 특정 학생만 따로 지원하지 않습니다.'],
+ ['ind','개별지원','need','보호자 동의 필수','수업 중에 도움이 필요한 학생 곁에서 개별적으로 지도합니다.'],
+ ['out','풀아웃(수업 중 개별지도)','need','보호자 동의 필수','수업 시간에 교실 밖 별도 공간에서 개별 또는 모둠으로 지도합니다.'],
+ ['after','방과후 개별지도','need','보호자 동의 필수','수업이 끝난 뒤 개별 또는 소그룹(1:4 안팎)으로 지도합니다.']
+].map(([k,t,c,l,d])=>`<div class="cm"><svg viewBox="0 0 160 100" role="img" aria-label="${t} 그림">${CM_SVG[k]}</svg><b>${t}</b><span class="cb ${c}">${l}</span><p>${d}</p></div>`).join('')}</div>`;
 VIEWS.consent = ()=>page('consent','수업 방식과 보호자 동의','개별·풀아웃·방과후 지도는 담임, 학생, 보호자가 미리 협의하고 보호자(법정대리인) 동의를 받아야 합니다.',
   `${CONSENT_TABLE}
-  <div class="note"><b>꼭 알아 둘 제한</b>기초학력전담<b>강사</b>는 정규 수업 시간에 단독으로 풀아웃 수업을 할 수 없습니다. ${T.y27} 2027 기초학력선도학교 계획에서는 입학 초기 적응 기간인 1학년 1학기에 풀아웃 수업을 하지 않습니다.</div>
+  <div class="note"><b>꼭 알아 둘 제한</b>기초학력전담<strong>강사</strong>는 정규 수업 시간에 단독으로 풀아웃 수업을 할 수 없습니다. ${T.y27} 2027 기초학력선도학교 계획에서는 입학 초기 적응 기간인 1학년 1학기에 풀아웃 수업을 하지 않습니다.</div>
   <div class="card"><b>보호자가 동의하지 않으면</b><p style="margin:4px 0 0">정규 수업 안에서 지도하고 가정과 연계합니다. 동의하지 않은 학생은 연말 성과관리에서 '두드림학교 프로그램 참여 학생'으로 세지 않으니, 동의 여부를 기록해 두세요.</p></div>
   <p class="src">근거: 광주광역시교육청 2026 기초학력전담강사 운영 계획, 2027 초등 기초학력선도학교 운영 계획</p>
   ${backTo('r-teacher')}`);
@@ -1165,7 +1374,7 @@ function cutInit(){
     ins.forEach(x=>{ const vb=document.querySelector(`[data-vb="${x.dataset.key}"]`); const c=+x.dataset.cut;
       if(x.value===''){ vb.className='vb empty'; vb.innerHTML='–'; return; }
       const v=+x.value, d=v-c, ok=d>=0; (ok?pass:miss).push(x.dataset.name);
-      vb.className='vb '+(ok?'ok':'no'); vb.innerHTML=`<i>${ok?'도달':'미도달'}</i><small>${ok?(d===0?'기준 딱 맞음':`기준 +${d}`):`${-d}개 부족`}</small>`; });
+      const mx=Math.max(c*1.5,v,1); vb.className='vb '+(ok?'ok':'no'); vb.innerHTML=`<i>${ok?'도달':'미도달'}</i><small>${ok?(d===0?'기준 딱 맞음':`기준 +${d}`):`${-d}개 부족`}</small><span class="mb" aria-hidden="true"><span style="width:${v/mx*100}%"></span><em style="left:${c/mx*100}%"></em></span>`; });
     const any=miss.length+pass.length;
     $('#cutRes').innerHTML = any ? `<div class="csum"><span>${miss.length?`향상도 검사 대상: <b class="no">${miss.join(', ')}</b>`:`<b class="ok">입력한 ${kind==='3r'?'영역':'과목'} 모두 도달</b>`}</span><button class="btn ghost sm" id="cutClr">모두 지우기</button></div>` : '';
     const clr=$('#cutClr'); if(clr) clr.onclick=()=>{ ins.forEach(x=>x.value=''); judge(); ins[0].focus(); };
@@ -1255,6 +1464,24 @@ AFTER.portal = ()=>{
 VIEWS.portal.role='r-coord';
 
 /* ---------- 통합진단 ---------- */
+const DX_STRIP = ()=>DG(`${YEAR}-03-01`,`${YEAR}-12-31`,[
+  ['학교',[MR(3,4,'c-dx','사전 진단·신청')]],
+  ['센터',[MR(4,6,'c-ev','선정·병의원 검사'),MR(7,7,'c-sel','선정')]],
+  ['지원',[MR(7,11,'c-up','치료·맞춤 지도'),MR(12,12,'c-rep','평가')]]],
+  {sr:'3~4월 학교 사전 진단과 신청, 4~6월 센터 선정과 병의원 검사, 7월 지원 선정, 7~12월 초 지원, 12월 평가'})+`<p class="igcap">3~4월 사전 진단·신청 → 4~6월 선정·병의원 검사 → 7월 지원 선정 → 7~12월 초 치료·맞춤 지도 → 12월 평가</p>`;
+const DX_FLOW = tools=>`<div class="dxf">${tools?`<div class="tools">
+  <div class="tool"><b>읽기 학습 특성 체크리스트</b>난독증 의심, 읽기곤란 고위험군</div>
+  <div class="tool"><b>느린 학습자 선별 체크리스트</b>경계선 지능 위험군</div>
+  <div class="tool"><b>사회·정서역량검사(포털)</b>교사용·부모용 3점 미만(하), 학생용 T점수 '하'</div></div>
+  <svg class="conn" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 C50 18 150 12 150 30 M150 0 V30 M250 0 C250 18 150 12 150 30" stroke="#b9b3a6" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg><div class="arrm">↓</div>`:''}
+  <div class="hub"><b>협약 병의원 통합진단</b><span>난독·지능·정서심리 검사 · 검사비 1인 350천 원 이내</span></div>
+  <svg class="conn" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0 C150 14 50 14 50 30 M150 0 V30 M150 0 C150 14 250 14 250 30" stroke="#b9b3a6" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg><div class="arrm">↓</div>
+  <p class="one">세 지원 가운데 가장 필요한 한 가지만</p>
+  <div class="br">
+   <div class="bc"><span class="who">난독증</span><b>읽기두드림</b><span class="num">신규 25회기</span><span class="num">계속 50회기</span><span class="num">회기당 55,000원 이내</span><ul><li>교육청 인증 치료기관 가운데 보호자가 골라 상담·치료</li><li>선정 연도 포함 최대 3년</li><li>선정 안내 뒤 2개월 안에 치료 기록이 없으면 종료</li><li>특수교육대상자로 선정되면 중단, ADHD 약물·상담 치료비는 지원하지 않음</li></ul></div>
+   <div class="bc b2"><span class="who">경계선 지능 (특수교육대상자 제외)</span><b>느린학습자</b><span class="num">1:1 25차시</span><span class="num">지도비 750천 원</span><ul><li>학교 지도교원과 맞춤 지도</li><li>지도교원 연수·컨설팅 지원</li><li>학생별 최대 2년</li></ul></div>
+   <div class="bc b3"><span class="who">복합요인 (난독·경계선 지능 아님)</span><b>더깊이</b><span class="num">10회기 이내</span><span class="num">1인 800천 원 이내</span><ul><li>전문기관 연계 언어·놀이 상담</li><li>필요하면 학부모 교육과 담임 컨설팅</li></ul></div>
+  </div></div>`;
 const SUPPORT_TABLE = `<div class="tbl"><table><tr><th>지원</th><th>대상</th><th>내용 (2026 서부 예시)</th></tr>
  <tr><td><b>읽기두드림</b><br><span class="muted">난독증</span></td><td>통합진단에서 난독으로 판정된 학생</td><td>교육청 인증 치료기관 중 보호자가 골라 상담·치료. 신규 25회기, 계속 50회기(회기당 55,000원 이내). 선정 연도 포함 최대 3년. 선정 안내 뒤 2개월 안에 치료 기록이 없으면 지원 종료. 특수교육대상자로 선정되면 중단. ADHD 약물·상담 치료비는 지원하지 않음.</td></tr>
  <tr><td><b>느린학습자</b><br><span class="muted">경계선 지능</span></td><td>경계선 지능 학생(특수교육대상자 제외)</td><td>학교 지도교원과 1:1 맞춤 지도 25차시(지도비 750천 원). 지도교원 연수·컨설팅 지원. 학생별 최대 2년.</td></tr>
@@ -1262,22 +1489,13 @@ const SUPPORT_TABLE = `<div class="tbl"><table><tr><th>지원</th><th>대상</th
 VIEWS.integrated = ()=>page('integrated','통합진단 신청 준비','학교 안 지원만으로는 맞춤 교육이 어려운 학습지원대상학생을 교육지원청 기초학력지원센터가 전문기관과 연계해 진단하고 지원합니다.',
   `<div class="rbanner rb-plum">${ICON('info')}<div><b>이 화면은 기초학력지원센터의 '통합진단'입니다</b>학습지원대상학생을 협약 병의원 검사로 잇는 지원입니다. 학교 구성원이 모여 복합적인 어려움을 함께 보는 학생맞춤통합지원의 '통합진단'(학교 협의)과는 다릅니다.<div class="noprint" style="margin-top:8px"><button class="btn ghost sm" data-go="linkage">학생맞춤통합지원 흐름 보기 ›</button></div></div></div>
   <p>${T.sb} 아래 일정과 금액은 광주서부교육지원청 2026 예시입니다. 동부와 다른 지역은 소속 교육지원청 계획을 확인하세요.</p>
-  <ol class="steps">
-   <li><b class="h">학교: 사전 진단과 신청</b><span class="pill">3~4월</span><p style="margin:4px 0 0">공식 체크리스트로 사전 진단 → 지원협의회에서 신청 대상 확정 → 교육행정데이터포털로 신청.</p></li>
-   <li><b class="h">센터: 대상자 선정과 통합진단</b><span class="pill">4~6월</span><p style="margin:4px 0 0">센터 협의로 대상 확정(제출 서류에 따라 선정되지 않을 수 있음). 협약 병의원에서 난독·지능·정서심리 등을 심층 진단(1인 350천 원 이내 지원).</p></li>
-   <li><b class="h">센터: 맞춤형 지원 대상 선정</b><span class="pill">7월</span><p style="margin:4px 0 0">세 지원 가운데 학생에게 가장 필요한 <b>한 가지만</b> 지원합니다.</p></li>
-   <li><b class="h">학교·전문기관: 지원 운영</b><span class="pill">7~12월 초</span></li>
-   <li><b class="h">평가와 환류</b><span class="pill">12월</span></li></ol>
-  <h2>신청 조건</h2>
-  <div class="tbl"><table><tr><th>영역</th><th>사전 진단 도구</th><th>신청 조건</th></tr>
-   <tr><td>읽기두드림</td><td>읽기 학습 특성 체크리스트</td><td>난독증 의심 또는 읽기곤란 고위험군</td></tr>
-   <tr><td>느린학습자</td><td>느린 학습자 선별 체크리스트</td><td>경계선 지능 위험군</td></tr>
-   <tr><td>더깊이</td><td>사회·정서역량검사(포털)</td><td>교사용·부모용 3점 미만(하), 학생용 T점수 '하'</td></tr></table></div>
+  <div class="ig"><h3>1년 흐름</h3>${DX_STRIP()}</div>
+  <div class="ig"><h3>사전 진단 → 통합진단 → 지원 한 가지</h3>${DX_FLOW(true)}</div>
+  <div class="kv card"><dt>학교 신청</dt><dd>공식 체크리스트로 사전 진단 → 지원협의회에서 신청 대상 확정 → 교육행정데이터포털로 신청</dd><dt>센터 선정</dt><dd>센터 협의로 대상을 확정합니다. 제출 서류에 따라 선정되지 않을 수 있습니다.</dd><dt>지원</dt><dd>7월에 지원을 정하고, 학교·전문기관이 12월 초까지 운영한 뒤 12월에 평가합니다.</dd></div>
   <div class="btnrow noprint"><button class="btn" data-go="scorer">점수 해석기로 판정해 보기 ›</button></div>
   <h2>제출 서류 체크</h2>
   <div id="intChk"></div>
   <div class="note red"><b>신청할 수 없는 경우</b>학교 안 자원으로 지원할 수 있는 학생은 신청하지 않습니다. 협약하지 않은 기관에서 따로 진단을 받으면 검사비가 지원되지 않습니다. 보호자 동의가 없으면 신청할 수 없습니다.</div>
-  <h2>지원 내용</h2>${SUPPORT_TABLE}
   <div class="note"><b>일정이 공문마다 달라요</b>2026 서부 공문 가운데 기초학력지원센터 운영 계획은 신청 4.17.·검사 5.1.부터, 통합진단지원 운영 계획은 신청 4.24.·검사 5.6.~6.26., 실시 안내는 검사 5.6.~7.3.로 적혀 있습니다. 해당 연도 최신 공문을 기준으로 하세요.</div>
   <p class="src">근거: 광주서부교육지원청 2026 기초학력 통합진단지원 운영 계획, 기초학력지원센터 운영 계획, 통합진단검사 실시 안내, 통합진단검사 기반 신규지원 안내</p>
   ${backTo('r-coord')}`);
@@ -1405,7 +1623,7 @@ AFTER.selfcheck = ()=>checklist('#selfChk','self',null,[
 const MEMBERS = [['교장(위원장)',1],['교감(부위원장)',1],['학습지원담당교원',0],['담임교사',0],['보건교사',0],['전문상담교사(전문상담사)',0],['특수교사',0],['교육복지사',0],['행정실장',0],['그 밖에 학교장이 인정하는 사람',0]];
 VIEWS.council = ()=>page('council','지원협의회 구성 도우미','학습지원대상학생 지원협의회 구성 및 운영 규정(고시 제2022-15호)을 바탕으로 했습니다.',
   `<h2>1. 위원 구성</h2><p class="muted">위원장 1명, 부위원장 1명을 포함해 9인 이내입니다. 학교 실정에 맞게 고르고 인원을 넣으세요.</p>
-  <div class="card" id="cMem"></div><div id="cMsg"></div>
+  <div class="ig seats" id="cSeat"></div><div class="card" id="cMem"></div><div id="cMsg"></div>
   <h2>2. 회의 정족수 계산</h2>
   <div class="card"><label class="f" style="margin-top:0">재적 위원 수</label><input type="number" id="cN" min="1" max="9" value="7" inputmode="numeric">
   <label class="f">오늘 출석한 위원 수</label><input type="number" id="cA" min="0" max="9" value="5" inputmode="numeric"><div id="cQ"></div></div>
@@ -1420,11 +1638,18 @@ AFTER.council = ()=>{
     $('#cMem').innerHTML = MEMBERS.map(([n,f],i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)"><span>${n}${f?' <span class="tag t-nat">필수</span>':''}</span><span style="white-space:nowrap;flex:none">${f?'<b>1명</b>':`<button class="btn ghost sm" data-m="${i}" data-d="-1">−</button> <b style="display:inline-block;width:28px;text-align:center">${cnt[i]}</b> <button class="btn ghost sm" data-m="${i}" data-d="1">+</button>`}</span></div>`).join('');
     const tot = cnt.reduce((a,b)=>a+b,0);
     $('#cMsg').innerHTML = `<div class="result ${tot>9?'res-hi':'res-ok'}"><span class="big">현재 ${tot}명</span><span class="sm">${tot>9?'9인 이내로 줄여야 합니다.':'9인 이내 조건을 지켰습니다.'} 이 인원을 아래 재적 위원 수에 넣었습니다.</span></div>`;
+    const SH={'교장(위원장)':'교장','교감(부위원장)':'교감','학습지원담당교원':'담당','담임교사':'담임','보건교사':'보건','전문상담교사(전문상담사)':'상담','특수교사':'특수','교육복지사':'복지','행정실장':'행정','그 밖에 학교장이 인정하는 사람':'기타'};
+    const seats=[]; MEMBERS.forEach(([n],i)=>{ for(let k=0;k<cnt[i];k++) seats.push(SH[n]||n.slice(0,2)); });
+    const cx=210, cy=178, R=150, sv=Array.from({length:9},(_,k)=>{ const a=Math.PI-(k*Math.PI/8), x=cx+R*Math.cos(a), y=cy-R*Math.sin(a)*0.92, lab=seats[k], ch=k<2;
+      return lab?`<circle cx="${x}" cy="${y}" r="23" fill="${ch?'#1f6f6a':'#e3f0ee'}" stroke="#1f6f6a" stroke-width="1.5"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12.5" font-weight="800" fill="${ch?'#fff':'#1f6f6a'}">${lab}</text>`
+        :`<circle cx="${x}" cy="${y}" r="23" fill="#fff" stroke="#c9c3b5" stroke-width="1.5" stroke-dasharray="4 3"/>`; }).join('');
+    $('#cSeat').innerHTML=`<svg viewBox="0 0 420 208" role="img" aria-label="위원 자리 9개 가운데 ${Math.min(tot,9)}개를 채웠습니다">${sv}<text x="${cx}" y="${cy-28}" text-anchor="middle" font-size="30" font-weight="800" fill="${tot>9?'#b5402f':'#1d2a2c'}">${tot}<tspan font-size="16" fill="#7b8a8c"> / 9명</tspan></text><text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${tot>9?'#b5402f':'#7b8a8c'}">${tot>9?`${tot-9}명 넘었어요`:'9인 이내'}</text></svg>`;
     $('#cN').value = tot; $('#cA').value = tot; quorum();
     $('#cMem').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.m; cnt[i]=Math.max(0,cnt[i]+(+b.dataset.d)); draw(); });
   };
   const quorum = ()=>{ const n=+$('#cN').value||0; if(+$('#cA').value>n) $('#cA').value=n; $('#cA').max=n; const a=+$('#cA').value||0; const open=Math.floor(n/2)+1, pass=Math.floor(a/2)+1, req=Math.ceil(n/3);
-    $('#cQ').innerHTML = n<1?'':`<div class="kv" style="margin-top:14px"><dt>회의 열기</dt><dd>재적 ${n}명의 과반수, <b>${open}명 이상</b> 출석해야 합니다. ${a>=open?'<b style="color:var(--teal)">지금 열 수 있어요.</b>':(a?'<b style="color:var(--red)">아직 열 수 없어요.</b>':'')}</dd>
+    const cells=(k,on,need)=>Array.from({length:k},(_,i)=>`<span class="${i<on?'on':''}${i===need-1?' need':''}">${i+1}</span>`).join('');
+    $('#cQ').innerHTML = n<1?'':`<div class="qrow"><span class="t">출석 ${a}명 / 재적 ${n}명 · 빨간 테두리까지 차야 회의를 열 수 있어요</span><div class="qbar" aria-hidden="true">${cells(n,a,open)}</div></div>${a?`<div class="qrow"><span class="t">의결: 출석 ${a}명 가운데 ${pass}명 이상 찬성</span><div class="qbar" aria-hidden="true">${cells(a,pass,pass)}</div></div>`:''}<div class="kv" style="margin-top:14px"><dt>회의 열기</dt><dd>재적 ${n}명의 과반수, <b>${open}명 이상</b> 출석해야 합니다. ${a>=open?'<b style="color:var(--teal)">지금 열 수 있어요.</b>':(a?'<b style="color:var(--red)">아직 열 수 없어요.</b>':'')}</dd>
     <dt>의결</dt><dd>${a?`출석 ${a}명의 과반수, <b>${pass}명 이상</b> 찬성해야 합니다.`:'출석 위원 수를 넣으세요.'}</dd>
     <dt>소집 요청</dt><dd>재적위원 3분의 1 이상, <b>${req}명 이상</b>이 요청하면 소집합니다.</dd></div>`; };
   $('#cN').oninput=quorum; $('#cA').oninput=quorum;
@@ -1436,13 +1661,14 @@ let budTab = 'basic';
 VIEWS.budget = ()=>page('budget','예산 편성 계산기','기초학력 맞춤형 지원비와 학생맞춤통합지원 운영비, 헷갈리기 쉬운 두 예산의 기준을 나눠 봅니다.',
   `<div class="seg" id="budSeg"><button data-t="basic">기초학력 맞춤형 지원비</button><button data-t="plan">학생맞춤통합지원 운영비</button></div>
   <div id="budA"><p>${T.gj} 광주서부교육지원청 2026 컨설팅 자체 점검표 기준입니다.</p>
-  <div class="card"><label class="f" style="margin-top:0">학급 수 (특수학급 제외)</label><input type="number" id="bC" min="1" max="80" inputmode="numeric" placeholder="예: 24"><div id="bR"></div></div>
+  <div class="card"><label class="f" style="margin-top:0">학급 수 (특수학급 제외)</label><input type="number" id="bC" min="1" max="80" inputmode="numeric" placeholder="예: 24"><div class="bchart" id="bChart"></div><div id="bR"></div></div>
   <div class="tbl"><table><tr><th>학급 수(특수학급 제외)</th><th>편성 기준</th></tr><tr><td>13학급 이하</td><td>교당 2,500천 원</td></tr><tr><td>14~33학급</td><td>학급당 190천 원</td></tr><tr><td>34~46학급</td><td>교당 6,500천 원</td></tr><tr><td>47학급 이상</td><td>교당 7,500천 원</td></tr></table></div>
   <div class="note"><b>원문을 확인하세요</b>광주 2026 시행 계획 본문에는 세 번째 구간이 '34~36학급'으로 적혀 있어, 서부 점검표의 '34~46학급'과 다릅니다. 시행 계획 쪽 오타로 보이지만 해당 연도 공문으로 확인하세요.</div>
   <h3>목적사업비(초등 기초학력 강화 프로그램)</h3><ul class="clean"><li>학기 중 교과보충(학생 지도수당) 60% 이하</li><li>업무추진비 10% 이하, 최대 400천 원</li></ul>
   <h3>기초학력전담강사 운영비 (2026)</h3><ul class="clean"><li>인건비 80% 이상, 학생 간식비 5% 이내, 업무추진비 편성 금지</li></ul></div>
   <div id="budB"><p>${T.gj} 광주광역시교육청 2026학년도 학생맞춤통합지원 체계 구축 계획 기준입니다.</p>
   <div class="card"><div class="muted">국·공·사립 모든 학교, 교당</div><div class="big-num">1,000천 원</div>
+  <div class="stack" aria-hidden="true"><span class="s2" style="width:20%">업무추진비 ≤200</span><span class="s1" style="width:80%">운영·연수·학생 지원 (비율 자율)</span></div>
   <div class="kv" style="margin-top:8px"><dt>업무추진비 한도</dt><dd>지원 총액의 20% 이하, <b>200천 원</b>까지</dd><dt>항목 비율</dt><dd>학교가 자율로 정합니다</dd><dt>일정</dt><dd>3월 교부, 이듬해 2월 결과 보고</dd></div></div>
   <div class="tbl"><table><tr><th style="width:26%">항목</th><th>쓸 수 있는 곳</th></tr>
   <tr><td><b>통합지원 운영</b></td><td>통합지원 회의 개최비, 통합진단을 위한 외부 전문가 자문수당, 안내·홍보 자료 제작, 지자체·외부 기관과의 협의회</td></tr>
@@ -1462,11 +1688,22 @@ VIEWS.budget.role='r-admin';
 AFTER.budget = ()=>{ const f=n=>n.toLocaleString('ko-KR');
   const tab=()=>{ $('#budA').style.display=budTab==='basic'?'':'none'; $('#budB').style.display=budTab==='plan'?'':'none'; document.querySelectorAll('#budSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===budTab)); };
   document.querySelectorAll('#budSeg button').forEach(b=>b.onclick=()=>{ budTab=b.dataset.t; tab(); }); tab();
-  $('#bC').oninput=()=>{ const c=+$('#bC').value; if(!c){$('#bR').innerHTML='';return;}
+  const chart=c=>{ const W=640,H=210,L=46,R=12,T=18,B=34, X=n=>L+(n-1)/(60-1)*(W-L-R), Y=v=>T+(1-v/8000)*(H-T-B);
+    const amt=n=>n<=13?2500:n<=33?n*190:n<=46?6500:7500;
+    const d=`M${X(1)} ${Y(2500)}H${X(13)}L${X(14)} ${Y(2660)}L${X(33)} ${Y(6270)}L${X(34)} ${Y(6500)}H${X(46)}L${X(47)} ${Y(7500)}H${X(60)}`;
+    const yl=[2500,6500,7500].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#efece4"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#7b8a8c">${v.toLocaleString()}</text>`).join('');
+    const xl=[1,13,33,46,60].map(n=>`<text x="${X(n)}" y="${H-14}" text-anchor="middle" font-size="11" fill="#7b8a8c">${n}</text>`).join('');
+    const band=[].map(([a,b,t])=>`<text x="${(X(a)+X(b))/2}" y="${Y(4800)}" text-anchor="middle" font-size="11" fill="#7b8a8c" transform="rotate(-27 ${(X(a)+X(b))/2} ${Y(4800)})">${t}</text>`).join('');
+    const pt = c? (()=>{ const cc=Math.min(Math.max(c,1),60), v=amt(c); return `<line x1="${X(cc)}" x2="${X(cc)}" y1="${Y(v)}" y2="${H-B}" stroke="#c4553d" stroke-dasharray="3 3"/><circle cx="${X(cc)}" cy="${Y(v)}" r="6" fill="#c4553d" stroke="#fff" stroke-width="2"/><text x="${Math.min(X(cc),W-60)}" y="${Y(v)-12}" text-anchor="middle" font-size="12" font-weight="800" fill="#c4553d">우리 학교</text>`; })():'';
+    $('#bChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="학급 수에 따른 편성액 계단 그래프: 13학급 이하 2,500천 원, 14~33학급 학급당 190천 원, 34~46학급 6,500천 원, 47학급 이상 7,500천 원">${yl}<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="#d9d4c8"/>${xl}<text x="${W-R}" y="${H-2}" text-anchor="end" font-size="11" fill="#7b8a8c">학급 수</text><text x="${L-6}" y="10" text-anchor="end" font-size="11" fill="#7b8a8c">천 원</text>${band}<path d="${d}" fill="none" stroke="#1f6f6a" stroke-width="3" stroke-linejoin="round"/>${pt}</svg>`; };
+  chart(0);
+  $('#bC').oninput=()=>{ const c=+$('#bC').value; chart(c); if(!c){$('#bR').innerHTML='';return;}
   let amt, rule; if(c<=13){amt=2500;rule='13학급 이하: 교당 2,500천 원';} else if(c<=33){amt=c*190;rule=`14~33학급: ${c}학급 × 190천 원`;} else if(c<=46){amt=6500;rule='34~46학급: 교당 6,500천 원';} else {amt=7500;rule='47학급 이상: 교당 7,500천 원';}
   const tl=Math.floor(amt*0.8), op=Math.min(Math.floor(amt*0.1),700);
   $('#bR').innerHTML=`<div style="margin-top:14px"><div class="muted">${rule}</div><div class="big-num">${f(amt)}천 원</div>
-  <div class="kv" style="margin-top:8px"><dt>학습지도비 한도</dt><dd>80% 이하, <b>${f(tl)}천 원</b>까지</dd><dt>업무추진비 한도</dt><dd>10% 이하 · 최대 700천 원, <b>${f(op)}천 원</b>까지</dd></div></div>`; }; };
+  <div class="stack" aria-hidden="true"><span class="s1" style="width:${tl/amt*100}%">학습지도비 ≤${f(tl)}</span><span class="s2" style="width:${op/amt*100}%">${op/amt>.08?'업추':''}</span><span class="s3" style="width:${(amt-tl-op)/amt*100}%">${(amt-tl-op)/amt>.08?'그 밖':''}</span></div>
+  <div class="legend"><span><i style="background:var(--teal)"></i>학습지도비 한도 80%</span><span><i style="background:var(--amber)"></i>업무추진비 한도 ${f(op)}천 원</span><span><i style="background:#b9b3a6"></i>그 밖의 운영</span></div>
+  <div class="kv" style="margin-top:10px"><dt>학습지도비 한도</dt><dd>80% 이하, <b>${f(tl)}천 원</b>까지</dd><dt>업무추진비 한도</dt><dd>10% 이하 · 최대 700천 원, <b>${f(op)}천 원</b>까지</dd></div></div>`; }; };
 
 /* ---------- 연수 ---------- */
 VIEWS.training = ()=>page('training','교원 기초학력 연수 의무','',
@@ -1479,11 +1716,17 @@ VIEWS.training = ()=>page('training','교원 기초학력 연수 의무','',
   <p class="src">근거: 기초학력 보장법 제9조, 같은 법 시행령 제8조, 광주광역시교육청 2026학년도 기초학력 보장 시행 계획</p>${backTo('r-admin')}`);
 VIEWS.training.role='r-admin';
 AFTER.training = ()=>{ const d=new Date(DATA.trainingDeadline+'T23:59:59'), now=new Date(); const days=Math.ceil((d-now)/86400000);
-  $('#tCount').innerHTML = days>0?`<div class="muted">전 교원 의무연수(2024.3.~2027.2.) 마감까지</div><div class="big-num">${days}일</div><p class="muted" style="margin:0">아직 이수하지 않은 교원이 있는지 확인하세요.</p>`:`<div class="muted">2024.3.~2027.2. 이수 기간이 끝났습니다.</div><p>다음 주기 안내를 확인하세요.</p>`; };
+  const S0=+new Date('2024-03-01T00:00:00'), pc=Math.max(0,Math.min(100,(now-S0)/(d-S0)*100)), tk=['2024-03-01','2025-03-01','2026-03-01','2027-02-28'].map(x=>{ const v=(+new Date(x+'T00:00:00')-S0)/(d-S0)*100; return `<span class="tk" style="left:${Math.min(v,100)}%;${v<1?'transform:none':''}${v>99?'transform:translateX(-100%)':''}">${x.slice(0,4)}.${+x.slice(5,7)}.</span>`; }).join('');
+  $('#tCount').innerHTML = days>0?`<div class="muted">전 교원 의무연수(2024.3.~2027.2.) 마감까지</div><div class="big-num">${days}일</div><div class="tprog" aria-label="3년 이수 기간 가운데 ${Math.round(pc)}% 지났습니다"><span class="fill" style="width:${pc}%"></span><span class="me" style="left:${pc}%">오늘</span>${tk}</div><p class="muted" style="margin:26px 0 0">3년 가운데 ${Math.round(pc)}%가 지났습니다. 아직 이수하지 않은 교원이 있는지 확인하세요.</p>`:`<div class="muted">2024.3.~2027.2. 이수 기간이 끝났습니다.</div><p>다음 주기 안내를 확인하세요.</p>`; };
 
 /* ---------- 전담강사 ---------- */
 VIEWS.tutor = ()=>page('tutor','기초학력전담강사 채용 체크','광주광역시교육청 2026 기초학력전담강사 운영 계획 기준입니다. 학교가 공고를 내 직접 뽑습니다.',
   `<div id="tutChk"></div>
+  <div class="ig"><h3>주당 근무 시간</h3><label class="f" style="margin-top:0" for="tuH">계약하려는 주당 시간</label><input type="number" id="tuH" min="0" max="20" step="1" value="14" inputmode="numeric">
+   <div class="gauge" aria-hidden="true"><span class="ok" style="width:75%"></span><span class="ng" style="width:25%"></span><span class="lim" style="left:75%"></span><span class="pin" id="tuPin"></span></div>
+   <div class="gscale"><span>0</span><span>5</span><span>10</span><span style="color:var(--red)">15시간부터 안 됨</span><span>20</span></div><div id="tuR"></div>
+   <h3>운영비 편성</h3><div class="stack" aria-hidden="true"><span class="s1" style="width:80%">인건비 80% 이상</span><span class="s2" style="width:5%"></span><span class="s3" style="width:15%">그 밖</span></div>
+   <div class="legend"><span><i style="background:var(--teal)"></i>인건비 80% 이상</span><span><i style="background:var(--amber)"></i>학생 간식비 5% 이내</span><span><i style="background:#b9b3a6"></i>그 밖의 운영</span><span style="color:var(--red);font-weight:700">업무추진비 편성 금지</span></div></div>
   <h2>근무와 수업 운영</h2><ul class="clean">
   <li>자격: 교원 자격 소지자, 예비 교원(대학생 등), 학습 지도와 상담 역량이 풍부한 사람</li>
   <li>교육공무원이 아니며 근로기준법과 기간제·단시간근로자법을 적용받습니다.</li>
@@ -1494,7 +1737,11 @@ VIEWS.tutor = ()=>page('tutor','기초학력전담강사 채용 체크','광주�
   <li>사전교육: 중앙교육연수원 원격연수나 교내 연수 활용</li></ul>
   ${backTo('r-admin')}`);
 VIEWS.tutor.role='r-admin';
-AFTER.tutor = ()=>checklist('#tutChk','tut',[
+AFTER.tutor = ()=>{ tutGauge(); tutChk(); };
+function tutGauge(){ const f=()=>{ const h=Math.max(0,Math.min(20,+$('#tuH').value||0)); $('#tuPin').style.left=(h/20*100)+'%'; const ok=h<15;
+  $('#tuR').innerHTML=`<div class="result ${ok?'res-ok':'res-hi'}" style="margin-bottom:4px"><span class="big">${ok?'계약할 수 있어요':'15시간 미만으로 줄여야 해요'}</span><span class="sm">주당 ${h}시간 × 시간당 25,000원 = 주 ${(h*25000).toLocaleString('ko-KR')}원. 협의회 시간도 근무시간에 들어갑니다.</span></div>`; };
+  $('#tuH').oninput=f; f(); }
+const tutChk = ()=>checklist('#tutChk','tut',[
   ['2026 계약제교원 운영 지침 확인',''],['채용 공고 → 서류·면접 심사 → 합격 공고',''],['학교운영위원회 심의','부득이하면 채용 뒤 사후 심의'],['성범죄경력·아동학대 관련 범죄전력·결격사유 조회',''],['다른 학교와 중복 계약 여부 확인','반드시 주당 15시간 미만'],['종일 근무·학교 업무분장 부여 금지 안내',''],['계약서, 보안서약서 작성',''],['채용일로부터 10일 이내 채용 현황 보고',''],['운영비 편성: 인건비 80% 이상, 간식비 5% 이내, 업무추진비 편성 금지','']]);
 
 /* ---------- 학생맞춤통합지원 흐름 ---------- */
@@ -1598,19 +1845,35 @@ AFTER.linkage = ()=>{
 /* ---------- 2027 미리 보기 ---------- */
 VIEWS.y2027 = ()=>page('y2027','2027 기초학력선도학교 미리 보기','기초학력전담교사나 기초학력전담강사를 운영하는 학교를 2027학년도부터 \'기초학력선도학교\'로 부릅니다.',
   `<p>${T.y27} 2026년 11월 발표된 계획 기준이며, 금액은 '예정'입니다. 공문의 기관명이 전남광주통합특별시교육청으로 바뀌었습니다.</p>
-  <div class="tbl"><table><tr><th>유형</th><th>규모</th><th>내용</th></tr>
-  <tr><td><b>공모형</b><br>기초학력전담교사</td><td>55명 안팎</td><td>전담교사 1명 추가 배치, 운영비 2,500천 원. 학기 중 주당 19~20시간, 여름·겨울방학 각 5일(15시간) 이상. 담임·교과전담 배정과 다른 업무 배정 금지. 학년마다 1회 이상 교실 협력수업 필수.</td></tr>
-  <tr><td><b>내부형</b><br>기초학력전담교사</td><td>신청 학교</td><td>정원 추가 없이 학교 교사를 자체 선정. 운영비 2,500천 원. 학습지원교육 8시간 이상 편성. 2028년 공모형 선정 때 우대.</td></tr>
-  <tr><td><b>강사형</b><br>기초학력전담강사</td><td>50명 안팎</td><td>학교가 직접 채용, 1교 8,500천 원. 2027.3.~12.(28주 안팎). 풀아웃 불가.</td></tr></table></div>
-  <h2>일정</h2><ul class="clean"><li>공모형: 계획서 제출 2026.12.1.~12.9., 선정 발표 12.16.</li><li>내부형: 2026.12.~2027.1. 희망 학교 신청</li><li>강사형: 2027.1.~2. 희망 학교 신청</li><li>전담교사 사전 역량 강화 연수(필참) 2027.2.11.~12., 사전 준비 기간 2.22.~3.5.</li></ul>
+  <div class="tcards">
+   <div class="tcard"><span class="ty">공모형 · 기초학력전담교사</span><b>전담교사 1명 추가 배치</b><span class="bn">55명<small>안팎</small></span>운영비 2,500천 원. 학기 중 주당 19~20시간, 여름·겨울방학 각 5일(15시간) 이상. 담임·교과전담 배정과 다른 업무 배정 금지. 학년마다 1회 이상 교실 협력수업 필수.</div>
+   <div class="tcard"><span class="ty">내부형 · 기초학력전담교사</span><b>학교 교사를 자체 선정</b><span class="bn">2,500<small>천 원</small></span>정원 추가 없음, 신청 학교. 학습지원교육 8시간 이상 편성. 2028년 공모형 선정 때 우대.</div>
+   <div class="tcard"><span class="ty">강사형 · 기초학력전담강사</span><b>학교가 직접 채용</b><span class="bn">8,500<small>천 원</small></span>50명 안팎, 1교 기준. 2027.3.~12.(28주 안팎). 풀아웃 불가.</div></div>
+  <h2>일정</h2>
+  <div class="ig">${DG(`${YEAR}-12-01`,`${YEAR+1}-03-31`,[
+    ['공모형',[[`${YEAR}-12-01`,`${YEAR}-12-09`,'c-dx',' '],[`${YEAR}-12-16`,`${YEAR}-12-16`,'c-sel']]],
+    ['내부형',[[`${YEAR}-12-01`,`${YEAR+1}-01-31`,'c-ev','희망 학교 신청']]],
+    ['강사형',[[`${YEAR+1}-01-01`,`${YEAR+1}-02-28`,'c-up','희망 학교 신청']]],
+    ['전담교사',[[`${YEAR+1}-02-11`,`${YEAR+1}-02-12`,'c-rep'],[`${YEAR+1}-02-22`,`${YEAR+1}-03-05`,'c-rep',' ']]]],
+    {today:1,yr:1,sr:'공모형 계획서 제출 12.1.~12.9., 선정 발표 12.16. 내부형 12월~1월 신청, 강사형 1~2월 신청, 전담교사 연수 2.11.~12., 사전 준비 2.22.~3.5.'})}
+   <p class="igcap">공모형: 막대는 계획서 제출(12.1.~12.9.), 마름모는 선정 발표(12.16.). 전담교사: 사전 연수(2.11.~12.)와 사전 준비 기간(2.22.~3.5.).</p></div>
+  <ul class="clean"><li>공모형: 계획서 제출 2026.12.1.~12.9., 선정 발표 12.16.</li><li>내부형: 2026.12.~2027.1. 희망 학교 신청</li><li>강사형: 2027.1.~2. 희망 학교 신청</li><li>전담교사 사전 역량 강화 연수(필참) 2027.2.11.~12., 사전 준비 기간 2.22.~3.5.</li></ul>
   <div class="note teal"><b>진단도 바뀝니다</b>3R's 검사가 '문해력·수리력' 진단(초1~중3)으로 확대·개편되고 있습니다. 2027 계획은 1~2학년 진단 강화와 3~6학년 문해력·수리력 진단을 예고했습니다.</div>
   <p class="src">근거: 2027학년도 초등 기초학력선도학교 운영 계획, 공모형 기초학력전담교사 공모 계획, 2026 초등학교 1학년 문해력·수리력 표집 시행 요강</p>${backTo('r-admin')}`);
 VIEWS.y2027.role='r-admin';
 
 /* ---------- 학부모 ---------- */
+const CYCLE = ()=>{ const cx=215, cy=152, r=106, pt=a=>[cx+r*Math.cos(a*Math.PI/180), cy+r*Math.sin(a*Math.PI/180)];
+  const arc=(a,b)=>{ const [x1,y1]=pt(a),[x2,y2]=pt(b); return `<path d="M${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}" fill="none" stroke="#c9c3b5" stroke-width="3" marker-end="url(#cyA)"/>`; };
+  const node=(a,m,l,s,c)=>{ const [x,y]=pt(a); return `<g><rect x="${x-72}" y="${y-31}" width="144" height="62" rx="14" fill="#fff" stroke="${c}" stroke-width="2"/><text x="${x}" y="${y-6}" text-anchor="middle" font-size="17" font-weight="800" fill="${c}">${m}</text><text x="${x}" y="${y+17}" text-anchor="middle" font-size="14.5" fill="#4a5a5d">${l}</text></g>`; };
+  return `<div class="ig cyc"><svg viewBox="0 0 430 306" role="img" aria-label="1년 고리: 3월 진단, 4월까지 선정, 1년 동안 지원하며 6·9·12월 향상도 확인, 다음 해에 새로 진단"><defs><marker id="cyA" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#b9b3a6"/></marker></defs>
+   ${arc(-62,-28)}${arc(28,62)}${arc(118,152)}${arc(208,242)}
+   <text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="15" font-weight="800" fill="#7b8a8c">해마다</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="15" font-weight="800" fill="#7b8a8c">한 바퀴</text>
+   ${node(-90,'3월 · 진단','검사 + 관찰·면담','',`#1f6f6a`)}${node(0,'4월까지 · 선정','협의회가 종합','',`#c4553d`)}${node(90,'1년 동안 · 지원','6·9·12월 향상도','',`#c98a1d`)}${node(180,'다음 해 · 새로','다시 진단해 정해요','',`#7a4b8c`)}
+  </svg></div>`; };
 VIEWS['p-what'] = ()=>page('p-what','학습지원대상학생이 무엇인가요?','',
   `<div class="card" style="border-left:5px solid var(--coral)"><p style="margin:0;font-size:17px;font-weight:700">학교의 장이 '기초학력을 갖추지 못했다'고 판단해, 학교가 더 도와주기로 정한 학생입니다.</p><p class="muted" style="margin:6px 0 0">기초학력 보장법 제2조</p></div>
-  <h2>이렇게 정해집니다</h2><ol class="steps"><li><b class="h">3월, 진단</b>검사 전에 학교가 검사 과목·방법·일정을 안내합니다. 검사와 함께 선생님의 관찰과 면담으로 살핍니다.</li><li><b class="h">4월까지, 선정</b>학교 지원협의회가 여러 자료를 종합해 정합니다. 한 번의 시험만으로 정하지 않습니다.</li><li><b class="h">1년 동안, 지원</b>수업 시간과 방과후·방학 중에 맞춤 지도를 받고, 6·9·12월 무렵 얼마나 늘었는지 확인합니다.</li></ol>
+  <h2>이렇게 정해집니다</h2>${CYCLE()}<ol class="steps"><li><b class="h">3월, 진단</b>검사 전에 학교가 검사 과목·방법·일정을 안내합니다. 검사와 함께 선생님의 관찰과 면담으로 살핍니다.</li><li><b class="h">4월까지, 선정</b>학교 지원협의회가 여러 자료를 종합해 정합니다. 한 번의 시험만으로 정하지 않습니다.</li><li><b class="h">1년 동안, 지원</b>수업 시간과 방과후·방학 중에 맞춤 지도를 받고, 6·9·12월 무렵 얼마나 늘었는지 확인합니다.</li></ol>
   <h2>자주 하는 걱정</h2>
   ${[['','','우리 아이에게 문제가 있다는 뜻인가요?','아니에요','a','어느 영역에서 지금 조금 더 도움이 필요하다는 뜻입니다. 결석, 전학, 한글을 익히는 속도 차이처럼 이유는 다양하고, 지원을 받으면서 학기마다 얼마나 늘었는지 함께 확인합니다.',[]],
      ['','','특수교육과 같은 건가요?','달라요','n','특수교육대상자는 별도의 절차로 선정되어 특수교육 지원을 받습니다. 학습장애로 특수교육대상자가 된 학생은 학습지원대상학생에서 빠집니다.',[]],
@@ -1619,7 +1882,12 @@ VIEWS['p-what'] = ()=>page('p-what','학습지원대상학생이 무엇인가요
 VIEWS['p-what'].role='r-parent';
 
 VIEWS['p-result'] = ()=>page('p-result','진단 결과표를 받았어요','기초학력에 도달하지 못한 학생에게는 학교가 평가결과표를 보내 드립니다.',
-  `<div class="kv card"><dt>도달</dt><dd>정답 수가 그해 정한 기준점수 이상입니다.</dd><dt>미도달</dt><dd>기준점수에 못 미쳐, 그 영역(읽기·쓰기·셈하기 또는 국어·수학 등)에서 도움이 필요하다는 뜻입니다.</dd></div>
+  `<div class="ig rbars"><h3>도달과 미도달, 이렇게 나뉘어요</h3><svg viewBox="0 0 400 176" role="img" aria-label="예시: 기준점수가 13개일 때 정답 16개는 도달, 정답 9개는 미도달로 4개가 부족합니다">
+   ${[0,5,10,15,20].map(v=>`<text x="${70+v*13}" y="168" text-anchor="middle" font-size="13" fill="#7b8a8c">${v}</text>`).join('')}
+   <text x="4" y="58" font-size="15" font-weight="800" fill="#1d2a2c">ㄱ 학생</text><rect x="70" y="38" width="208" height="30" rx="7" fill="#1f6f6a"/><text x="80" y="58" font-size="14" font-weight="800" fill="#fff">정답 16개</text><text x="300" y="58" font-size="16" font-weight="800" fill="#1f6f6a">도달</text>
+   <text x="4" y="118" font-size="15" font-weight="800" fill="#1d2a2c">ㄴ 학생</text><rect x="70" y="98" width="169" height="30" rx="7" fill="#fbe7e3"/><rect x="70" y="98" width="117" height="30" rx="7" fill="#b5402f"/><text x="80" y="118" font-size="14" font-weight="800" fill="#fff">정답 9개</text><text x="191" y="118" font-size="12" font-weight="800" fill="#b5402f">4개↑</text><text x="300" y="118" font-size="16" font-weight="800" fill="#b5402f">미도달</text>
+   <line x1="239" x2="239" y1="24" y2="142" stroke="#1d2a2c" stroke-width="2" stroke-dasharray="5 4"/><text x="239" y="16" text-anchor="middle" font-size="14" font-weight="800" fill="#1d2a2c">기준점수 13</text>
+  </svg><p class="igcap">숫자는 설명을 위한 예시입니다. 기준점수 이상이면 도달, 못 미치면 그 영역에서 도움이 필요하다는 뜻의 미도달입니다. 분홍 칸은 기준까지 모자란 개수입니다.</p></div>
   <ul class="clean"><li>기준점수는 해마다 새로 정해집니다(3월 하순 무렵).</li><li>시험 점수만으로 정하지 않고, 선생님의 관찰과 면담을 함께 봅니다.</li><li>미도달 영역은 6·9·12월 무렵 향상도 검사로 변화를 확인합니다.</li></ul>
   <div class="note teal"><b>결과표를 받으면</b>담임 선생님께 상담을 요청해 학교에서 어떻게 돕는지, 집에서는 무엇을 하면 좋은지 함께 정해 보세요. 국가기초학력지원포털에서 결과를 볼 수 있는지는 학교마다 운영이 다르니 담임 선생님께 여쭤보세요.</div>
   <div class="btnrow noprint"><button class="btn ghost" data-go="p-home">가정에서 도울 방법 ›</button></div>${backTo('r-parent')}`);
@@ -1634,25 +1902,26 @@ VIEWS['p-consent'].role='r-parent';
 VIEWS['p-integrated'] = ()=>page('p-integrated','통합진단을 안내받았어요','학교 안 지원만으로는 어려운 학생을 교육지원청이 전문기관과 함께 진단하고 지원하는 제도입니다.',
   `<div class="rbanner rb-plum">${ICON('info')}<div><b>학습을 돕기 위한 검사·치료 지원이에요</b>학습 말고도 마음, 건강, 돌봄, 가정 형편 같은 어려움이 겹칠 때 학교가 함께 논의하는 '학생맞춤통합지원'은 따로 있습니다.<div class="noprint" style="margin-top:8px"><button class="btn ghost sm" data-go="p-help">여러 어려움이 겹칠 때 ›</button></div></div></div>
   <p>${T.sb} 아래는 광주서부교육지원청 2026년 운영 예시입니다.</p>
+  <div class="ig"><h3>1년 흐름</h3>${DX_STRIP()}</div>
   <ol class="steps">
    <li><b class="h">동의서 내기</b>개인정보 이용 동의서를 학교에 냅니다. 동의가 없으면 신청할 수 없습니다.</li>
    <li><b class="h">대상자 선정 안내 받기</b><span class="pill">4월 말~5월 초</span><p style="margin:4px 0 0">학교가 낸 서류를 검토해 교육지원청이 정합니다. 선정되지 않을 수도 있습니다.</p></li>
    <li><b class="h">협약 병의원에서 검사</b><span class="pill">5~6월</span><p style="margin:4px 0 0">교육지원청이 협약한 병의원(정신건강의학과) 가운데 안내받은 곳을 보호자가 예약하고 함께 갑니다. 난독·지능·정서심리 등을 검사하며, 검사비는 1인 350천 원 이내로 지원됩니다. <b>협약하지 않은 곳에서 따로 받으면 지원되지 않습니다.</b></p></li>
    <li><b class="h">지원 대상 안내 받기</b><span class="pill">7월 초</span><p style="margin:4px 0 0">검사 결과에 따라 아래 세 지원 가운데 가장 필요한 한 가지를 받습니다.</p></li>
    <li><b class="h">치료·지원 받기</b><span class="pill">7~12월 초</span><p style="margin:4px 0 0">상담·치료가 정해지면 보호자가 직접 기관을 골라 예약합니다. 신청서는 보호자와 학교가 함께 써서 보호자가 기관에 냅니다.</p></li></ol>
-  ${SUPPORT_TABLE}
+  <div class="ig"><h3>검사 결과에 따라 한 가지 지원</h3>${DX_FLOW(false)}</div>
   <div class="note"><b>검사나 치료로 학교에 빠져야 할 때</b>평일 낮에 검사를 받으면 학교장 인정 출석으로 처리하도록 권장하고 있습니다. 미리 담임 선생님께 알리고 확인 서류를 챙기세요. <a href="https://stattendance.vercel.app/" target="_blank" rel="noopener">출결 한눈에 ↗</a></div>
   <div class="note red"><b>놓치기 쉬운 것</b>읽기두드림은 선정 안내 뒤 2개월 안에 치료를 시작하지 않으면 지원이 끝납니다. 정해진 회기를 꾸준히 받으세요. 약물 치료비는 지원하지 않습니다.</div>
   ${backTo('r-parent')}`);
 VIEWS['p-integrated'].role='r-parent';
 
 VIEWS['p-home'] = ()=>page('p-home','가정에서 이렇게 도와주세요','길게 많이보다, 짧게 매일이 효과가 큽니다.',
-  `<div class="tbl"><table><tr><th style="width:30%">영역</th><th>매일 10분</th></tr>
-  <tr><td><b>읽기</b></td><td>아이가 고른 쉬운 책을 한 쪽씩 번갈아 소리 내어 읽어요. 틀린 글자는 바로 고치기보다 끝까지 읽게 한 뒤 한 번만 같이 짚어 주세요.</td></tr>
-  <tr><td><b>쓰기</b></td><td>장보기 목록, 하루 한 줄 일기처럼 생활 속 짧은 글을 써요. 맞춤법보다 끝까지 쓴 것을 먼저 칭찬해 주세요.</td></tr>
-  <tr><td><b>셈하기</b></td><td>계단 세기, 간식 나누기, 거스름돈 계산처럼 생활 속에서 수를 써요. 손가락이나 물건을 써도 괜찮다고 말해 주세요.</td></tr>
-  <tr><td><b>마음</b></td><td>"오늘 뭐가 쉬웠어?"를 먼저 물어요. 형제나 친구와 비교하지 않고, 어제의 아이와 비교해 주세요.</td></tr>
-  <tr><td><b>생활</b></td><td>잠드는 시간과 아침 식사를 일정하게 지켜 주세요. 숙제는 같은 시간, 같은 자리에서 하면 시작이 쉬워집니다.</td></tr></table></div>
+  `<p><span class="ten">${ICON('clock')}매일 10분</span></p>
+  <div class="hcards">${[['book','읽기','아이가 고른 쉬운 책을 한 쪽씩 번갈아 소리 내어 읽어요. 틀린 글자는 끝까지 읽게 한 뒤 한 번만 같이 짚어 주세요.'],
+   ['file','쓰기','장보기 목록, 하루 한 줄 일기처럼 생활 속 짧은 글을 써요. 맞춤법보다 끝까지 쓴 것을 먼저 칭찬해 주세요.'],
+   ['calc','셈하기','계단 세기, 간식 나누기, 거스름돈 계산처럼 생활 속에서 수를 써요. 손가락이나 물건을 써도 괜찮다고 말해 주세요.'],
+   ['hand','마음','"오늘 뭐가 쉬웠어?"를 먼저 물어요. 형제나 친구와 비교하지 않고, 어제의 아이와 비교해 주세요.'],
+   ['home','생활','잠드는 시간과 아침 식사를 일정하게 지켜 주세요. 숙제는 같은 시간, 같은 자리에서 하면 시작이 쉬워집니다.']].map(([ic,t,d])=>`<div class="hc"><span class="ic">${ICON(ic)}</span><b>${t}</b>${d}</div>`).join('')}</div>
   <div class="note teal"><b>선생님과 나눠 주세요</b>집에서 해 보니 어땠는지, 언제 힘들어하는지 알려 주시면 학교 지도에 큰 도움이 됩니다.</div>${backTo('r-parent')}`);
 VIEWS['p-home'].role='r-parent';
 
@@ -1675,6 +1944,162 @@ VIEWS['p-help'].role='r-parent';
 
 /* 역할 소속 표시 */
 ['observe','path','select','consent','talk','materials'].forEach(v=>VIEWS[v].role=VIEWS[v].role||'r-teacher');
+
+/* ===== 사이트 검색 ===== */
+const GLOSS = [
+ ["3R's (기초학습 진단)","읽기·쓰기·셈하기 기초학습 진단검사입니다. 2학년 튼튼형, 3학년 탄탄형, 4~6학년 쑥쑥형을 씁니다.",'scorer','3rs 쓰리알 3알스 기초학습'],
+ ['튼튼·탄탄·쑥쑥',"3R's 검사형 이름입니다. 튼튼은 초2, 탄탄은 초3, 쑥쑥은 초4~6용이고 각각 1·2형이 있습니다.",'scorer','튼튼 탄탄 쑥쑥 검사형'],
+ ['교과학습 진단 (G·H형)','4~6학년 국어·수학 등 교과 진단검사의 검사형입니다. 포털 진단검사는 G형을 권장합니다.','path','g형 h형 교과학습'],
+ ['향상도 검사 (A·B·C형)',"미도달 학생의 변화를 확인하는 검사입니다. 교과는 6·9·12월에 A·B·C형으로, 3R's는 연중 상시로 합니다.",'path','향상도 재검사'],
+ ['맞춤형 학업성취도 자율평가','3월에 직전 학년 범위로 성취 수준을 확인하는 평가입니다.','path','자율평가 학업성취도'],
+ ['학습지원대상학생','학교의 장이 기초학력을 갖추지 못했다고 판단해 선정한 학생입니다(기초학력 보장법 제2조).','select','대상학생 기초학력미달 부진'],
+ ['학습지원담당교원','학교에서 학습지원대상학생 업무를 맡는 교원입니다. 지정된 해 7월까지 15시간 이상 연수를 이수합니다.','training','담당교원 담당교사'],
+ ['지원협의회','학습지원대상학생 지원협의회입니다. 9인 이내로 꾸리고, 학년도 시작 2개월 이내에 대상 학생을 선정합니다.','council','협의회 위원회'],
+ ['협력수업','담임과 전담교(강)사가 함께 들어가 반 전체의 참여를 돕는 수업입니다. 보호자 동의가 필요 없습니다.','consent','일반지원'],
+ ['풀아웃','수업 시간에 교실 밖 별도 공간에서 따로 지도하는 방식입니다. 보호자 동의가 필수이고, 전담강사는 단독으로 할 수 없습니다.','consent','pullout 교실밖 따로지도'],
+ ["통합진단 (기초학력지원센터)",'학교 안 지원만으로 어려운 학습지원대상학생을 협약 병의원 검사로 잇고, 결과에 따라 세 지원 가운데 하나를 받게 하는 제도입니다.','integrated','통합진단 심층진단 병의원'],
+ ["통합진단 (학생맞춤통합지원)",'학교 담당자들이 모여 복합적인 어려움을 함께 보고 지원 대상과 순서를 정하는 학교 협의입니다.','linkage','통합진단 학교협의'],
+ ['읽기두드림','통합진단에서 난독으로 판정된 학생이 인증 치료기관에서 상담·치료를 받는 지원입니다.','integrated','난독 난독증'],
+ ['느린학습자 지원','경계선 지능 학생이 학교 지도교원과 1:1 맞춤 지도 25차시를 받는 지원입니다.','integrated','경계선 경계선지능 느린학습'],
+ ['더깊이','난독·경계선 지능에 해당하지 않지만 인지·정서·심리가 복합적인 학생을 위한 언어·놀이 상담 지원입니다.','integrated','복합요인'],
+ ['경계선 지능','지적장애에는 해당하지 않지만 인지 능력이 평균보다 낮아 학습에 어려움을 겪는 경우를 말합니다. 학교에서는 느린 학습자 선별 체크리스트로 먼저 살핍니다.','scorer','느린학습자 경계선'],
+ ['읽기 학습 특성 체크리스트','난독 의심과 읽기곤란 위험을 살피는 포털의 공식 체크리스트입니다. 지도 3개월 뒤 실시합니다.','scorer','읽기체크리스트 난독'],
+ ['사회·정서역량검사','포털의 정의적 영역 검사입니다(교사용·부모용·학생용). 더깊이 신청 근거가 됩니다.','scorer','정서 sel 사회정서'],
+ ['국가기초학력지원포털','진단·향상도 검사지, 결과 입력, 지도 자료를 제공하는 포털입니다.','portal','포털'],
+ ['찬찬한글','한글 해득 프로그램(교사용·학생용)입니다. 포털에서 찾을 수 있습니다.','materials','한글'],
+ ['늘품이','진단 결과를 포털에 입력하면 학생에게 맞춘 보충 학습 자료를 주는 기능입니다.','materials','보충자료'],
+ ['다모다','광주 교원용 수업 아카이브입니다. 한글·수리력 지도 자료를 찾을 수 있습니다.','materials','아카이브'],
+ ['한글 또박또박','1~2학년 한글 익힘 수준진단 도구입니다. 결과는 해득 완성·해득 보충·미해득으로 나옵니다.','path','한글진단'],
+ ['두드림학교','학습·정서·건강·가정 지원을 묶어 운영하는 학교 단위 다중지원 프로그램입니다.','records','두드림 다중지원팀'],
+ ['기초학력전담강사','학교가 직접 채용하는 시간제 강사입니다. 주당 15시간 미만, 정규 수업 중 단독 풀아웃은 할 수 없습니다.','tutor','전담강사 강사'],
+ ['기초학력선도학교','2027학년도부터 기초학력전담교사나 전담강사를 운영하는 학교를 부르는 이름입니다(공모형·내부형·강사형).','y2027','선도학교 전담교사'],
+ ['학생맞춤통합지원','학습·복지·건강·상담 등 복합적인 어려움이 있는 학생을 학교·교육지원청·지역이 함께 돕는 체계입니다. 2026년 3월 전면 시행.','linkage','통합지원 맞춤통합'],
+ ['맞춤형 지원비 (통합사업비)','학급 수에 따라 2,500~7,500천 원으로 편성하는 기초학력 예산입니다.','budget','예산 지원비 통합사업비'],
+ ['연말 성과관리','연말에 교육행정데이터포털에 입력하는 기초학력 성과입니다. 3월부터 숫자를 모아 둡니다.','records','성과 실적 데이터포털'],
+ ['내 주변 서비스 찾기','학생맞춤통합지원 누리집의 지역 자원 검색입니다. 상담·돌봄·학업·건강 서비스를 찾을 수 있습니다.','linkage','지역자원 누리집 studentsupport']
+];
+const SYN = [['3rs','쓰리알','3알스','기초학습'],['풀아웃','pullout','교실밖','따로지도'],['향상도','재검사'],['통합진단','심층진단'],['읽기두드림','난독'],['느린학습자','경계선','느린학습'],['더깊이','복합요인'],['지원협의회','협의회','위원회'],['학습지원담당교원','담당교원','담당교사','담당자'],['학습지원대상학생','대상학생','기초학력미달','부진아','학습부진','기초학습부진'],['동의','동의서'],['전입','전입생'],['학생맞춤통합지원','통합지원'],['자율평가','학업성취도'],['예산','지원비','통합사업비','운영비','편성'],['정족수','개의','의결','출석'],['연수','직무연수'],['전담강사','강사'],['선도학교','전담교사'],['나이스','neis'],['성과관리','성과','실적'],['사회정서','정서','sel'],['결과표','평가결과표','통지'],['한글','한글해득'],['수리력','셈하기','수학'],['상담','면담'],['전화','연락처','번호','연락']];
+const STOP = ['언제','어떻게','무엇','뭐','뭔가요','하나요','되나요','인가요','있나요','방법','알려줘','알려주세요','는','은','이','가','을','를'];
+const WHEN = /언제|일정|날짜|기한|마감|며칠/;
+const nz = x=>String(x).toLowerCase().replace(/[^0-9a-z가-힣]/g,'');
+const SR = { open:false, idx:null, act:0, items:[] };
+const ROLE_SHORT = {'r-teacher':'담임','r-coord':'담당교원','r-admin':'관리자','r-parent':'학부모'};
+function srBuild(){
+  if(SR.idx) return SR.idx;
+  const out=[], dp=new DOMParser(), txt=h=>{ const d=dp.parseFromString(`<div>${h}</div>`,'text/html'); return d.body; };
+  const keep={ls:linkStep, ps:portalStep, ft:faqTopic, fq:faqQ};
+  Object.keys(VIEWS).forEach(id=>{ if(id==='home') return;
+    let html=''; try{ html=VIEWS[id](); }catch(e){ return; }
+    const b=txt(html); b.querySelectorAll('[aria-hidden="true"],svg,.dg,.crumb,.btnrow').forEach(x=>x.remove());
+    const role=VIEWS[id].role||(ROLES[id]?id:''), title=id.startsWith('r-')?`${ROLES[id].name} 메뉴`:(TITLES[id]||(b.querySelector('h1')||{}).textContent||id);
+    const lead=(b.querySelector('.lead')||{}).textContent||(ROLES[id]?ROLES[id].d:'');
+    const body=id.startsWith('r-')?'':(b.textContent||'').replace(/\s+/g,' ');
+    const idesc=(Object.values(ROLES).flatMap(r=>r.items).find(x=>x[0]===id)||[])[2]||'';
+    out.push({ty:'view', hub:id.startsWith('r-'), t:title, d:idesc||lead, role, k:nz(title+' '+lead+' '+idesc), body:nz(body), raw:body, go:()=>go(id)});
+    if(id.startsWith('r-')) return;
+    const seen=new Set([title]);
+    b.querySelectorAll('h2,h3,.steps b.h,.cm>b,.tcard>b,.bc>b,.hc>b,.note>b:first-child,.card>b:first-child,.kv dt').forEach(h=>{ const t=h.textContent.trim().replace(/\s+/g,' '); if(!t||t.length>40||seen.has(t)) return; seen.add(t);
+      let ctx=''; const n=h.parentElement; if(n) ctx=n.textContent.replace(t,'').trim().replace(/\s+/g,' ').slice(0,90);
+      out.push({ty:'sec', t, d:`${title}${ctx?' · '+ctx:''}`, role, k:nz(t), body:nz(ctx), go:()=>{ go(id); srJump(t); }}); });
+    if(id==='materials') b.querySelectorAll('tr').forEach(tr=>{ const td=tr.querySelectorAll('td'); if(td.length<2) return; const t=td[0].textContent.trim();
+      out.push({ty:'mat', t, d:[...td].slice(1).map(x=>x.textContent.trim()).join(' · '), role:'r-teacher', k:nz(t), body:nz(tr.textContent), go:()=>{ go('materials'); srJump(t,'td'); }}); });
+  });
+  const steps=(arr,id,set,lab)=>arr.forEach(([t,bd],i)=>{ const bb=txt(bd);
+    out.push({ty:'sec', t, d:`${TITLES[id]} · ${i+1}단계`, role:VIEWS[id].role, k:nz(t), body:nz(bb.textContent), go:()=>{ set(i); go(id); }});
+    bb.querySelectorAll('h3').forEach(h=>{ const ht=h.textContent.trim(); out.push({ty:'sec', t:ht, d:`${TITLES[id]} · ${i+1}단계 ${lab[i]}`, role:VIEWS[id].role, k:nz(ht), body:'', go:()=>{ set(i); go(id); srJump(ht); }}); }); });
+  steps(LINK_STEPS,'linkage',i=>linkStep=i,LINK_SHORT); steps(PORTAL_STEPS,'portal',i=>portalStep=i,PORTAL_SHORT);
+  [['cut','진단검사 기준점수'],['read','읽기 학습 특성 체크리스트'],['slow','느린 학습자 선별 체크리스트'],['sel','사회·정서역량검사']].forEach(([v,t])=>out.push({ty:'sec', t:`${t} 판정`, d:'점수 해석기', role:'r-coord', k:nz(t+'판정 점수 해석'), body:'', go:()=>{ scTab=v; go('scorer'); }}));
+  [['plan','학생맞춤통합지원 운영비'],['basic','기초학력 맞춤형 지원비']].forEach(([v,t])=>out.push({ty:'sec', t, d:'예산 편성 계산기', role:'r-admin', k:nz(t), body:'', go:()=>{ budTab=v; go('budget'); }}));
+  FAQ.forEach(q=>out.push({ty:'faq', t:q[2], d:`${q[1]} · ${plain(q[5])}`, vd:q[3], vk:q[4], role:'r-coord', k:nz(q[1]+' '+q[2]), body:nz(q[0]+' '+plain(q[5])), go:()=>{ faqTopic=q[0]; faqQ=q[2]; go('faq'); }}));
+  GLOSS.forEach(([t,d,v,al])=>out.push({ty:'term', t, d, role:VIEWS[v]&&VIEWS[v].role, k:nz(t+' '+al), body:nz(d), go:()=>go(v), tgt:TITLES[v]||''}));
+  CAL.forEach(([m,_,list])=>list.forEach(([tg,x])=>{ const t=plain(x), where=plain(tg);
+    out.push({ty:'cal', t, d:`${m}월 · ${where}`, m, k:nz(t), body:nz(where), go:()=>{ go('calendar'); srJump(`${m}월`,'.m'); }}); }));
+  linkStep=keep.ls; portalStep=keep.ps; faqTopic=keep.ft; faqQ=keep.fq;
+  return SR.idx=out;
+}
+function srJump(text, sel){
+  setTimeout(()=>{ const cand=[...app.querySelectorAll(sel||'h2,h3,b,dt,td,.m')].find(e=>e.textContent.trim().replace(/\s+/g,' ').startsWith(text));
+    if(!cand) return; const tgt=cand.closest('li,tr,.card,.cm,.tcard,.bc,.hc,.note,.month,.kv')||cand;
+    const y=tgt.getBoundingClientRect().top+scrollY-80; window.scrollTo({top:y,behavior:'smooth'}); tgt.classList.add('srflash'); setTimeout(()=>tgt.classList.remove('srflash'),2300); }, 60);
+}
+function srQuick(q){
+  const n=nz(q), out=[];
+  Object.entries(DATA.cut3R).forEach(([k,f])=>{ if(n.includes(nz(k))) out.push({k:`${k} 도달 기준점수 (${f.g})`, v:f.w===null?`읽기·쓰기 ${f.r} · 셈하기 ${f.m}`:`읽기 ${f.r} · 쓰기 ${f.w} · 셈하기 ${f.m}`, s:'정답 수가 기준 이상이면 도달', b:['점수 판정기',()=>{scTab='cut';go('scorer');}]}); });
+  const g=(n.match(/([456])학년/)||[])[1];
+  if(g && /기준|점수|교과|g형|h형|^[456]학년[gh]?$|[456]학년[gh]형?/.test(n)){ const S=['국어','사회','수학','과학','영어'], th=(n.match(/([gh])형?/)||[])[1];
+    ['G','H'].filter(t=>!th||t.toLowerCase()===th).forEach(t=>out.push({k:`${g}학년 교과학습 ${t}형 기준점수`, v:S.map((x,i)=>`${x} ${DATA.cutSubj[g][t][i]}`).join(' · '), s:'국어·수학 필수, 나머지는 학교 선택', b:['점수 판정기',()=>{scTab='cut';go('scorer');}]})); }
+  const c=+((n.match(/(\d+)학급/)||[])[1]||0);
+  if(c>0&&c<100){ const amt=c<=13?2500:c<=33?c*190:c<=46?6500:7500, f=x=>x.toLocaleString('ko-KR');
+    out.push({k:`${c}학급 맞춤형 지원비 편성액`, v:`${f(amt)}천 원`, s:`학습지도비 ${f(Math.floor(amt*.8))}천 원까지 · 업무추진비 ${f(Math.min(Math.floor(amt*.1),700))}천 원까지`, b:['예산 계산기',()=>{budTab='basic';go('budget');}]}); }
+  if(/느린/.test(n) && /([1-6])학년/.test(n)){ const gg=n.match(/([1-6])학년/)[1], v=DATA.slowCL[gg];
+    if(v) out.push({k:`느린 학습자 선별 체크리스트 ${gg}학년`, v:`위험군 ${v[0]}점 이상 · 탐색군 ${v[1]}점 이상`, s:'원점수 기준, 공식 결과지로 확인', b:['점수 판정기',()=>{scTab='slow';go('scorer');}]}); }
+  if(/전화|연락|번호/.test(n) || (/의뢰/.test(n)&&/교육지원청|서부|동부/.test(n))){
+    out.push({k:'학생맞춤통합지원 의뢰 받는 곳', v:'서부 062-600-9775 · 동부 062-605-5655', s:'초·중은 각 교육지원청 평생교육복지과, 고·특수는 시교육청 조직복지과 062-380-4497', b:['의뢰 방법 보기',()=>{linkStep=2;go('linkage');}]}); }
+  if(/연수/.test(n) && /마감|언제|기한|며칠|남/.test(n)){ const d=Math.ceil((new Date(DATA.trainingDeadline+'T23:59:59')-new Date())/86400000);
+    out.push({k:'전 교원 기초학력 연수 (2024.3.~2027.2.)', v:d>0?`마감까지 ${d}일`:'이수 기간이 끝났습니다', s:'3년 안에 1회 15시간 이상 · 담당교원은 지정된 해 7월까지', b:['연수 의무',()=>go('training')]}); }
+  return out;
+}
+function srSearch(q){
+  const idx=srBuild(), raw=q.trim(); if(!raw) return null;
+  const when=WHEN.test(raw);
+  let toks=raw.split(/\s+/).map(nz).filter(Boolean).map(t=>{ let x=t; STOP.forEach(sw=>{ if(x.length>sw.length+1 && x.endsWith(sw)) x=x.slice(0,-sw.length); }); return x; }).filter(t=>t && !STOP.includes(t) && !WHEN.test(t));
+  if(!toks.length && when) toks=[];
+  const alts=t=>{ const set=new Set([t]); SYN.forEach(g=>{ if(g.some(w=>t.includes(w)||w===t)) g.forEach(w=>set.add(w)); }); return [...set]; };
+  const T=toks.map(alts);
+  const W={term:9,faq:7,view:6,sec:5,cal:4,mat:4};
+  const res=[];
+  idx.forEach(e=>{ let sc=0;
+    for(const al of T){ let best=0; for(const a of al){ if(e.k.includes(a)) best=Math.max(best, a===al[0]?10:8); else if(e.body&&e.body.includes(a)) best=Math.max(best, a===al[0]?3:2); } if(!best) return; sc+=best; }
+    if(!T.length){ if(!(when&&e.ty==='cal')) return; sc=1; }
+    sc+=W[e.ty]*0.3; if(e.hub) sc-=6; if(e.ty==='term'&&T.some(al=>al.some(a=>nz(e.t).includes(a)))) sc+=5; if(when&&e.ty==='cal') sc+=6; if(e.ty==='view'&&T.length&&T.every(al=>al.some(a=>e.k.includes(a)))) sc+=3;
+    res.push([sc,e]); });
+  res.sort((a,b)=>b[0]-a[0]);
+  return {toks:T.flat(), list:res.map(x=>x[1]), sc:new Map(res.map(([a,e])=>[e,a])), quick:srQuick(raw)};
+}
+function srHi(text, toks){ let h=esc(text); const ts=[...new Set(toks)].filter(t=>t.length>0).sort((a,b)=>b.length-a.length);
+  ts.forEach(t=>{ const re=new RegExp(t.split('').map(ch=>ch.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*'),'gi'); h=h.replace(re,m=>`\u0001${m}\u0002`); });
+  return h.replace(/\u0001/g,'<mark>').replace(/\u0002/g,'</mark>'); }
+const SR_GROUPS=[['term','용어 풀이'],['view','화면'],['sec','화면 안에서'],['faq','자주 묻는 것'],['cal','일정 (2026 달력)'],['mat','자료']];
+function srDraw(){
+  const q=$('#srIn').value, R=srSearch(q), box=$('#srRes'); SR.items=[]; SR.act=0;
+  if(!R){ box.innerHTML=`<div class="srg"><h4>많이 찾는 것</h4><div class="srchips">${['기준점수','풀아웃 동의','향상도 언제','통합진단 신청','정족수','전입생','24학급','연락처'].map(t=>`<button data-q="${t}">${t}</button>`).join('')}</div></div>
+    <div class="srg"><h4>입장별 바로가기</h4><div class="srchips">${Object.entries(ROLES).map(([id,r])=>`<button data-r="${id}">${r.name}</button>`).join('')}</div></div>`;
+    box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ $('#srIn').value=b.dataset.q; srDraw(); $('#srIn').focus(); });
+    box.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>srGo(()=>go(b.dataset.r)));
+    return; }
+  let h=''; R.quick.forEach(a=>{ SR.items.push(a.b[1]); h+=`<div class="sra"><div class="k">바로 답 · ${esc(a.k)}</div><div class="v">${esc(a.v)}<br><small>${esc(a.s)}</small></div><button class="btn ghost sm sri-q" data-i="${SR.items.length-1}">${esc(a.b[0])} ›</button></div>`; });
+  const lim={term:3,view:5,sec:6,faq:4,cal:5,mat:4};
+  const gs=SR_GROUPS.map((g,i)=>{ const L=R.list.filter(e=>e.ty===g[0]); return [g, L.length?R.sc.get(L[0])-i*0.01:-1]; }).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  gs.forEach(([ty,lab])=>{ const L=R.list.filter(e=>e.ty===ty); if(!L.length) return; const more=L.length>lim[ty];
+    h+=`<div class="srg" data-ty="${ty}"><h4>${lab} <span style="font-weight:600">${L.length}</span></h4>${L.slice(0,lim[ty]).map(e=>srItem(e,R.toks)).join('')}${more?`<button class="srx" data-more="${ty}" style="margin:2px 0 0">${L.length-lim[ty]}개 더 보기</button>`:''}</div>`; });
+  box.innerHTML = h || `<div class="srempty">'${esc(q)}'에 맞는 내용이 없어요. 다른 말로 찾아보거나 아래에서 골라 보세요.<div class="srchips" style="margin-top:10px">${['기준점수','풀아웃','향상도','통합진단','지원협의회','예산'].map(t=>`<button data-q="${t}">${t}</button>`).join('')}</div></div>`;
+  box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ $('#srIn').value=b.dataset.q; srDraw(); $('#srIn').focus(); });
+  box.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{ const ty=b.dataset.more; lim[ty]=99; const L=R.list.filter(e=>e.ty===ty); const g=b.parentElement; g.innerHTML=`<h4>${SR_GROUPS.find(x=>x[0]===ty)[1]} <span style="font-weight:600">${L.length}</span></h4>${L.map(e=>srItem(e,R.toks)).join('')}`; srBind(); });
+  srBind();
+  function srItem(e,toks){ SR.items.push(e.go); const i=SR.items.length-1;
+    const rl = e.ty==='cal'?`<span class="rl cal">${e.m}월</span>`:(e.role?`<span class="rl ${e.role}">${ROLE_SHORT[e.role]}</span>`:'<span class="rl etc">안내</span>');
+    const ds = e.ty==='term'?`${e.d}${e.tgt?` <b style="color:var(--teal)">→ ${e.tgt}</b>`:''}`:(e.ty==='view'&&!toks.some(t=>e.k.includes(t))&&e.raw?srSnip(e.raw,toks):e.d);
+    return `<button class="sri" data-i="${i}">${rl}<span class="bx"><span class="tt">${srHi(e.t,toks)}${e.vd?`<span class="vd ${e.vk}">${esc(e.vd)}</span>`:''}</span><span class="ds">${e.ty==='term'?srHi(e.d,toks)+(e.tgt?` <b style="color:var(--teal)">→ ${esc(e.tgt)}</b>`:''):srHi(ds.length>140?ds.slice(0,138)+'…':ds,toks)}</span></span></button>`; }
+}
+function srSnip(raw,toks){ const low=raw.toLowerCase(); for(const t of toks){ const i=low.indexOf(t); if(i>=0) return (i>30?'…':'')+raw.slice(Math.max(0,i-30),i+80)+'…'; } return ''; }
+function srBind(){ const box=$('#srRes'); box.querySelectorAll('.sri,.sri-q').forEach(b=>b.onclick=()=>srGo(SR.items[+b.dataset.i])); srMark(); }
+function srMark(){ const all=[...$('#srRes').querySelectorAll('.sri,.sri-q')]; all.forEach((b,i)=>b.classList.toggle('on',i===SR.act)); const a=all[SR.act]; if(a) a.scrollIntoView({block:'nearest'}); }
+function srGo(fn){ SR.hide(); try{ history.replaceState({v:cur}, '', location.pathname + location.search); }catch(e){} fn(); }
+SR.show = ()=>{ if(SR.open) return; SR.open=true; $('#srOv').classList.add('on'); document.body.style.overflow='hidden'; history.pushState({v:cur, sr:1}, '', location.pathname + location.search); srDraw(); setTimeout(()=>{ $('#srIn').focus(); $('#srIn').select(); },20); };
+SR.hide = ()=>{ SR.open=false; $('#srOv').classList.remove('on'); document.body.style.overflow=''; };
+SR.close = ()=>{ if(!SR.open) return; history.back(); };
+$('#srBtn').addEventListener('click', SR.show);
+$('#srX').addEventListener('click', SR.close);
+$('#srOv').addEventListener('click', e=>{ if(e.target.id==='srOv') SR.close(); });
+$('#srIn').addEventListener('input', srDraw);
+$('#srIn').addEventListener('keydown', e=>{ const all=$('#srRes').querySelectorAll('.sri,.sri-q');
+  if(e.key==='ArrowDown'){ e.preventDefault(); SR.act=Math.min(all.length-1,SR.act+1); srMark(); }
+  else if(e.key==='ArrowUp'){ e.preventDefault(); SR.act=Math.max(0,SR.act-1); srMark(); }
+  else if(e.key==='Enter'){ e.preventDefault(); const a=all[SR.act]; if(a) a.click(); } });
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape' && SR.open){ e.preventDefault(); SR.close(); return; }
+  if(e.key==='/' && !SR.open && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'') && !e.ctrlKey && !e.metaKey){ e.preventDefault(); SR.show(); } });
+document.addEventListener('click', e=>{ if(e.target.closest('#homeSr')) SR.show(); });
 
 /* ===== 시작: 뒤로가기로 사이트를 벗어나지 않도록 가드 상태를 하나 둠 ===== */
 (function start(){
