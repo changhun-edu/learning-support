@@ -517,6 +517,37 @@ label.f{display:block;font-weight:700;font-size:14.5px;margin:12px 0 4px}
  .hcards{grid-template-columns:1fr 1fr}
  .dg{--lw:74px} .dg.dense .ml em{display:none} .dg .ln{font-size:12px} .dg .ml{font-size:10px;padding-left:2px} .dg i{font-size:10.5px;padding:0 4px}
 }
+/* 관찰 시작 전 확인 */
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.preh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-weight:800;font-size:15px;margin:0 0 8px}
+.preh small{font-weight:600;color:var(--ink3);font-size:12.5px}
+.bands{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.bands button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.bands button:hover{border-color:#9cc9c4}
+.bands button b{display:block;font-size:17px;line-height:1.3}
+.bands button span{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px;line-height:1.4}
+.bands button.on{border-color:var(--teal);background:var(--teal-l);box-shadow:0 0 0 2px var(--teal-l)}
+.bands button.on b{color:var(--teal)}
+.bwarn{background:var(--amber-l);border:1px solid #ecd39f;border-radius:12px;padding:10px 12px;margin:-8px 0 16px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bwarn span{flex:1 1 220px}
+.flags{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.flag{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-top:1px solid var(--line);cursor:pointer;background:#fff;margin:0}
+.flag:first-child{border-top:0}
+.flag input{width:19px;height:19px;margin:1px 0 0;accent-color:var(--teal);flex:none;cursor:pointer}
+.flag .fl{font-size:14.5px;font-weight:600;line-height:1.45}
+.flag .fl small{font-weight:500;color:var(--ink3);font-size:12.5px;margin-left:4px}
+.flag .fn{display:block;font-size:13px;color:var(--ink2);margin-top:5px;font-weight:400;line-height:1.6}
+.flag.on{background:#faf6ea} .flag.on.red{background:var(--red-l)} .flag.on.red .fn{color:#7d2a1e}
+.prego{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.prego .muted{font-size:13px}
+#obsPre.slim{padding:10px 14px}
+.pre1{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;font-size:14px}
+.pre1 b{font-size:15px;margin-right:2px}
+.pre1 .pc{background:#f3f0e8;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.pre1 .pc.w{background:var(--amber-l);color:#8a5d10}
+.pre1 .btn{margin-left:auto}
+.olock{background:#fff;border:1px dashed #d9b8b0;border-radius:var(--r);padding:18px;color:var(--ink2);text-align:center;margin:12px 0}
+@media (max-width:560px){.bands button{padding:10px}.bands button b{font-size:15.5px}}
 .result{border-radius:14px;padding:14px 16px;margin:12px 0;font-weight:600}
 .res-hi{background:var(--red-l);border:1px solid #efc3ba}
 .res-mid{background:var(--amber-l);border:1px solid #ecd6a8}
@@ -939,31 +970,42 @@ VIEWS.observe = ()=>page('observe','관찰 체크로 지원 방향 잡기',
   ${backTo('r-teacher')}`);
 VIEWS.observe.role='r-teacher';
 
+const BAND_HINT = {low:'한글 해득·수 기초', mid:'읽기 이해·셈 기초', high:'교과 학습·학습 습관'};
+const PRE_FLAGS = [
+ ['lt3','지도한 지 3개월이 안 됐어요','',`공식 선별 체크리스트(읽기 학습 특성, 느린 학습자)는 학생을 3개월 이상 지도한 교사가 실시하도록 되어 있습니다. 지금은 이전 담임 의견과 보호자 면담 내용을 함께 떠올리며 체크하고, 공식 체크리스트는 시기를 맞춰 실시하세요.`],
+ ['ml','한국어를 배우는 중이에요','이주배경 등',`읽기·쓰기 어려움이 한국어 습득 단계 때문일 수 있습니다. 다문화학생 한국어 지원(한국어학급, 학습지원 멘토링 등)을 먼저 확인하고, 결과의 '학습 결손'과 '읽기 곤란'은 조심해서 해석하세요.`],
+ ['sped','특수교육대상자로 선정된 학생이에요','',`이 체크의 대상이 아니에요. 학습장애로 선정된 특수교육대상자는 학습지원대상학생에서 빠지고 특수교육 지원을 받습니다. 특수교사와 협의해 주세요.`,'red']];
 function renderPre(){
-  const p = OBS.pre;
-  const seg = (k, opts) => `<div class="seg" data-pre="${k}">${opts.map(([v,l])=>`<button data-v="${v}" class="${p[k]===v?'on':''}">${l}</button>`).join('')}</div>`;
-  $('#obsPre').innerHTML = `
-    <label class="f" style="margin-top:0">1. 학년군</label>${seg('band',[['low','1~2학년'],['mid','3~4학년'],['high','5~6학년']])}
-    <label class="f">2. 이 학생을 지도한 기간</label>${seg('months',[['lt3','3개월 미만'],['ge3','3개월 이상']])}
-    <label class="f">3. 한국어가 학생의 모국어인가요?</label>${seg('lang',[['yes','예'],['no','아니요(이주배경 등)']])}
-    <label class="f">4. 특수교육대상자로 선정된 학생인가요?</label>${seg('sped',[['no','아니요'],['yes','예']])}
-    <div id="preMsg"></div>`;
-  let msg = '';
-  if(p.months==='lt3') msg += `<div class="note"><b>지도 기간이 3개월 미만이에요</b>공식 선별 체크리스트(읽기 학습 특성, 느린 학습자)는 학생을 3개월 이상 지도한 교사가 실시하도록 되어 있습니다. 지금은 이전 담임 의견과 보호자 면담 내용을 함께 떠올리며 체크하고, 공식 체크리스트는 시기를 맞춰 실시하세요.</div>`;
-  if(p.lang==='no') msg += `<div class="note teal"><b>한국어 지원이 먼저일 수 있어요</b>읽기·쓰기 어려움이 한국어 습득 단계 때문일 수 있습니다. 다문화학생 한국어 지원(한국어학급, 학습지원 멘토링 등)을 먼저 확인하고, 아래 결과 중 '읽기 곤란'은 조심해서 해석하세요.</div>`;
-  if(p.sped==='yes') msg += `<div class="note red"><b>이 체크의 대상이 아니에요</b>학습장애로 선정된 특수교육대상자는 학습지원대상학생에서 빠지고 특수교육 지원을 받습니다. 특수교사와 협의해 주세요.</div>`;
-  $('#preMsg').innerHTML = msg;
-  document.querySelectorAll('[data-pre] button').forEach(b=>b.onclick=()=>{
-    const k=b.parentNode.dataset.pre; OBS.pre[k]=b.dataset.v;
-    if(k==='band'){ OBS.band=b.dataset.v; OBS.ans={}; }
-    renderPre(); renderQs();
-  });
+  const p = OBS.pre, box = $('#obsPre'), nAns = Object.keys(OBS.ans).length;
+  if(OBS.collapsed && OBS.band && !p.sped){
+    box.classList.add('slim');
+    const tags = [p.lt3?'<span class="pc w">지도 3개월 미만</span>':'', p.ml?'<span class="pc w">한국어 학습 중</span>':''].filter(Boolean);
+    box.innerHTML = `<div class="pre1"><b>${BANDS[OBS.band]}</b>${tags.length?tags.join(''):'<span class="pc">해당 사항 없음</span>'}<button class="btn ghost sm noprint" id="preEdit">조건 바꾸기</button></div>`;
+    $('#preEdit').onclick = ()=>{ OBS.collapsed=false; renderPre(); };
+    return;
+  }
+  box.classList.remove('slim');
+  const pend = OBS.pendBand;
+  box.innerHTML = `
+    <div class="preh">① 학년군 <small>고른 학년군에 맞춰 문항이 달라져요</small></div>
+    <div class="bands" role="radiogroup" aria-label="학년군">${Object.entries(BANDS).map(([k,l])=>`<button role="radio" aria-checked="${OBS.band===k}" data-band="${k}" class="${OBS.band===k?'on':''}"><b>${l}</b><span>${BAND_HINT[k]}</span></button>`).join('')}</div>
+    ${pend?`<div class="bwarn" role="alert"><span>학년군을 <b>${BANDS[pend]}</b>(으)로 바꾸면 입력한 답 ${nAns}개가 지워져요.</span><button class="btn sm" id="bwYes">바꾸기</button><button class="btn ghost sm" id="bwNo">취소</button></div>`:''}
+    <div class="preh">② 이 학생에게 해당하는 것만 표시하세요 <small>없으면 그냥 두세요</small></div>
+    <div class="flags">${PRE_FLAGS.map(([k,l,sub,note,cls])=>`<label class="flag${p[k]?' on':''}${cls?' '+cls:''}"><input type="checkbox" data-flag="${k}" ${p[k]?'checked':''}><span><span class="fl">${l}${sub?`<small>${sub}</small>`:''}</span>${p[k]?`<span class="fn">${note}</span>`:''}</span></label>`).join('')}</div>
+    <div class="prego noprint">${!OBS.band?'<span class="muted">학년군을 먼저 고르세요</span>':''}<button class="btn" id="preGo" ${!OBS.band||p.sped?'disabled':''}>${p.sped?'이 체크의 대상이 아니에요':(p.lt3||p.ml?'확인했어요, 시작 →':'해당 없음, 바로 시작 →')}</button></div>`;
+  box.querySelectorAll('[data-band]').forEach(b=>b.onclick=()=>{ const k=b.dataset.band; if(k===OBS.band){ OBS.pendBand=null; renderPre(); return; }
+    if(Object.keys(OBS.ans).length){ OBS.pendBand=k; renderPre(); return; }
+    OBS.band=k; OBS.pre.band=k; OBS.ans={}; OBS.pendBand=null; renderPre(); renderQs(); });
+  if(pend){ $('#bwYes').onclick=()=>{ OBS.band=pend; OBS.pre.band=pend; OBS.ans={}; OBS.pendBand=null; OBS.missShown=false; renderPre(); renderQs(); };
+    $('#bwNo').onclick=()=>{ OBS.pendBand=null; renderPre(); }; }
+  box.querySelectorAll('[data-flag]').forEach(c=>c.onchange=()=>{ OBS.pre[c.dataset.flag]=c.checked; renderPre(); renderQs(); });
+  $('#preGo').onclick=()=>{ OBS.collapsed=true; renderPre(); const f=document.querySelector('#obsBody .oq'); if(f) f.scrollIntoView({behavior:'smooth',block:'center'}); };
 }
 const OGROUPS = [['학습과 인지',['read','gap','slow']],['정서와 행동',['emo']],['가정과 생활',['env']]];
 let OORDER = []; // 화면에 보이는 문항 순서(문항 번호 i)
 function renderQs(){
   const box = $('#obsBody'); $('#obsResult').innerHTML='';
-  if(!OBS.band || OBS.pre.sped==='yes'){ box.innerHTML = OBS.pre.sped==='yes'?'':'<p class="muted">학년군을 고르면 문항이 나타납니다.</p>'; return; }
+  if(!OBS.band || OBS.pre.sped){ box.innerHTML = OBS.pre.sped?`<div class="olock">${ICON('info')} 특수교육대상자로 선정된 학생이라 관찰 문항을 잠갔어요.<br><span class="muted">표시를 풀면 다시 나타납니다.</span></div>`:'<p class="muted">학년군을 고르면 문항이 나타납니다.</p>'; return; }
   const items = QITEMS[OBS.band];
   OORDER = [];
   let html = `<h2 class="otitle" style="margin-bottom:2px">${BANDS[OBS.band]} 관찰 문항 <span class="muted" style="font-weight:600">(${items.length}개)</span></h2>
@@ -998,7 +1040,7 @@ function renderQs(){
     }
     showObsResult();
   };
-  $('#obsReset').onclick = ()=>{ OBS.ans={}; OBS.pre={}; OBS.band=null; OBS.missShown=false; renderPre(); renderQs(); };
+  $('#obsReset').onclick = ()=>{ OBS.ans={}; OBS.pre={}; OBS.band=null; OBS.missShown=false; OBS.collapsed=false; OBS.pendBand=null; renderPre(); renderQs(); $('#obsPre').scrollIntoView({behavior:'smooth',block:'center'}); };
   setActive(OORDER.find(i=>OBS.ans[i]===undefined));
   updProg();
 }
@@ -1010,6 +1052,7 @@ function setActive(i){
 }
 function answer(i, v, byKey){
   OBS.ans[i] = v;
+  if(!OBS.collapsed){ const r0=document.querySelector(`.oq[data-row="${i}"]`), t0=r0.getBoundingClientRect().top; OBS.collapsed=true; OBS.pendBand=null; renderPre(); const t1=r0.getBoundingClientRect().top; window.scrollBy(0,t1-t0); }
   const row = document.querySelector(`.oq[data-row="${i}"]`);
   row.className = `oq a${v}`;
   row.querySelectorAll('.seg3 button').forEach(x=>{ const on=+x.dataset.v===v; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); });
@@ -1082,6 +1125,8 @@ function showObsResult(){
   // 경고 배너
   if(care) h += `<div class="rbanner rb-red">${ICON('info')}<div><b>기본 생활이 자주 걱정된다고 체크했어요</b>방임 등 아동학대가 의심되면 교직원은 신고의무자입니다(112 또는 아동보호전문기관). 혼자 판단하지 말고 관리자·담당 부서와 바로 협의하세요.</div></div>`;
   if(lvOf(pct('slow'))>0 && lvOf(pct('read'))>0) h += `<div class="rbanner rb-amb">${ICON('info')}<div><b>느린 학습과 읽기 곤란이 함께 보여요</b>공식 「읽기 학습 특성 체크리스트」는 경계선급 지능 학생을 대상에서 뺍니다. 「느린 학습자 선별 체크리스트」를 먼저 실시하세요.</div></div>`;
+  if(OBS.pre.lt3) h += `<div class="rbanner rb-amb">${ICON('clock')}<div><b>지도 3개월 미만에 한 체크예요</b>공식 선별 체크리스트(읽기 학습 특성, 느린 학습자)는 3개월 이상 지도한 뒤 실시하세요. 이전 담임 의견, 보호자 면담과 함께 보세요.</div></div>`;
+  if(OBS.pre.ml) h += `<div class="rbanner rb-amb">${ICON('globe')}<div><b>한국어를 배우는 중인 학생이에요</b>'학습 결손'과 '읽기 곤란'은 한국어 습득 단계와 구분해서 보세요. 한국어학급, 학습지원 멘토링 같은 한국어 지원을 먼저 확인하세요.</div></div>`;
   // 오각형 + 요약
   const top = shown.filter(k=>lvOf(pct(k))===2), mid = shown.filter(k=>lvOf(pct(k))===1);
   let headline;
@@ -1101,7 +1146,7 @@ function showObsResult(){
     h += `<div class="rtabs noprint" role="tablist">${shown.map((k,i)=>`<button role="tab" data-tab="${k}" class="${i?'':'on'}" style="--tc:${TYPES[k].c}">${TYPES[k].n}<span class="lvb l${lvOf(pct(k))}">${LV[lvOf(pct(k))]}</span></button>`).join('')}</div>`;
     shown.forEach((k,i)=>{ const t=TYPES[k], n=NEXT[k];
       const seen = hits[k].sort((a,b)=>b[1]-a[1]).map(([qi,v])=>`<li><span class="fq fq${v}">${v===2?'자주':'가끔'}</span><span>${plain(items[qi][1])}</span></li>`).join('');
-      h += `<div class="rpanel" data-panel="${k}" style="--tc:${t.c};${i?'display:none':''}"><h4>${t.n} <span class="lvb l${lvOf(pct(k))}">${LV[lvOf(pct(k))]} · ${pct(k)}%</span></h4><p class="muted" style="margin:0">${t.desc}</p>
+      h += `<div class="rpanel" data-panel="${k}" style="--tc:${t.c};${i?'display:none':''}"><h4>${t.n} <span class="lvb l${lvOf(pct(k))}">${LV[lvOf(pct(k))]} · ${pct(k)}%</span></h4><p class="muted" style="margin:0">${t.desc}</p>${OBS.pre.ml&&(k==='gap'||k==='read')?`<p style="margin:6px 0 0;font-size:13.5px;color:#8a5d10"><b>한국어 학습 중</b> · 한국어 습득 단계 때문일 수 있어요. 한국어 지원과 함께 보세요.</p>`:''}
         <div class="rcols"><div><h5>무엇이 보였나</h5><ul class="seen">${seen}</ul></div><div><h5>다음 할 일</h5><ol class="nsteps">${n.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div></div>
         <div class="btnrow noprint" style="margin:10px 0 0">${n.link.map(([v,l])=>`<button class="btn ghost sm" data-go="${v}">${l} ›</button>`).join('')}${(n.ext||[]).map(([u,l])=>`<a class="btn ghost sm" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join('')}</div></div>`; });
   }
@@ -1110,12 +1155,12 @@ function showObsResult(){
   const area = Object.fromEntries(AREAS.map(a=>[a,[]]));
   items.forEach((it,i)=>{ const v=OBS.ans[i]; if(!v) return; const a = it[4] || TYPES[it[0]].area; area[a].push(`${plain(it[1])}(${v===2?'자주':'가끔'})`); });
   h += `<h2>관찰 요약 (옮겨 적기용)</h2><p class="muted">느린학습자 프로그램 계획서 등의 '학생 특성' 칸과 같은 모양이라, 서식이나 나이스 '학생 관찰·지원 기록'(2026 신설, 학교 자율 활용)에 옮겨 적기 좋습니다. 학생 이름은 넣지 않았습니다. 옮길 때도 꼭 필요한 내용만 적어 개인정보를 지켜 주세요.</p>
-  <div class="tbl"><table class="sumtbl"><tr><td>학년군</td><td>${BANDS[OBS.band]}</td></tr><tr><td>관찰 방법</td><td>교사 관찰 및 면담</td></tr>
+  <div class="tbl"><table class="sumtbl"><tr><td>학년군</td><td>${BANDS[OBS.band]}</td></tr><tr><td>지도 기간</td><td>${OBS.pre.lt3?'3개월 미만':'3개월 이상'}</td></tr><tr><td>언어 배경</td><td>${OBS.pre.ml?'한국어 학습 중(이주배경 등)':'특이사항 없음'}</td></tr><tr><td>관찰 방법</td><td>교사 관찰 및 면담</td></tr>
   ${AREAS.map(a=>`<tr><td>${a}</td><td>${area[a].length?area[a].map(esc).join('<br>'):'<span class="muted">특이사항 없음</span>'}</td></tr>`).join('')}</table></div>
   <div class="btnrow noprint"><button class="btn" id="obsCopy">요약 복사 (서식·나이스 기록용)</button><button class="btn ghost" onclick="window.print()">결과 한 장 인쇄</button></div>
   <div class="note teal noprint"><b>학부모와 이야기할 때</b>이 화면을 그대로 보여 주기보다, 관찰한 사실을 중심으로 말씀해 주세요. <button class="btn ghost sm" data-go="talk" style="margin-top:6px">상담 표현 보기 ›</button></div>`;
   $('#obsResult').innerHTML = h;
-  const copyText = `학년군: ${BANDS[OBS.band]}\n관찰 방법: 교사 관찰 및 면담\n` + AREAS.map(a=>`[${a}] ${area[a].length?area[a].join(' / '):'특이사항 없음'}`).join('\n');
+  const copyText = `학년군: ${BANDS[OBS.band]}\n지도 기간: ${OBS.pre.lt3?'3개월 미만':'3개월 이상'}\n언어 배경: ${OBS.pre.ml?'한국어 학습 중(이주배경 등)':'특이사항 없음'}\n관찰 방법: 교사 관찰 및 면담\n` + AREAS.map(a=>`[${a}] ${area[a].length?area[a].join(' / '):'특이사항 없음'}`).join('\n');
   $('#obsCopy').onclick = ()=>{ (navigator.clipboard?navigator.clipboard.writeText(copyText):Promise.reject()).then(()=>{$('#obsCopy').textContent='복사했어요';}).catch(()=>{ $('#obsCopy').textContent='복사가 막혀 있어요. 표를 드래그해 복사하세요'; }); };
   const pick = k=>{ if(!shown.includes(k)) return;
     document.querySelectorAll('.rtabs button').forEach(b=>b.classList.toggle('on', b.dataset.tab===k));
