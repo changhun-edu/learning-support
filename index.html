@@ -327,6 +327,39 @@ th{background:#f1eee6;font-weight:700}
 input[type=number],select{font-family:inherit;font-size:16px;border:1px solid #cfcabd;border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink);width:120px}
 select{width:auto}
 label.f{display:block;font-weight:700;font-size:14.5px;margin:12px 0 4px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:12px 0 2px}
+.ctrl>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ctrl .lb{font-size:13px;font-weight:700;color:var(--ink3)}
+.ctrl .seg{margin:0;gap:4px}
+.ctrl .seg button{padding:6px 12px;font-size:14px}
+.ctrl .seg button small{font-weight:500;opacity:.75;margin-left:3px;font-size:12px}
+.stbl{width:100%;border-collapse:collapse;margin:14px 0 4px}
+.stbl th{font-size:12.5px;color:var(--ink3);font-weight:700;text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--line)}
+.stbl th.c,.stbl td.c{text-align:center}
+.stbl td{padding:8px;border-bottom:1px dashed var(--line);vertical-align:middle;font-size:15px}
+.stbl tr:last-child td{border-bottom:0}
+.stbl .sj{font-weight:800;white-space:nowrap}
+.stbl .tg{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:5px;background:var(--teal-l);color:var(--teal);vertical-align:2px}
+.stbl .tg.opt{background:#efede7;color:var(--ink3)}
+.stbl tr.opt .sj{color:var(--ink2)}
+.stbl input{width:70px;height:38px;border:1px solid #d6d2c7;border-radius:9px;text-align:center;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:#fff}
+.stbl input::-webkit-outer-spin-button,.stbl input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stbl input{-moz-appearance:textfield}
+.stbl input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.stbl .ct{color:var(--ink2);font-weight:700}
+.vb{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px 6px;font-weight:800;font-size:14px}
+.vb i{font-style:normal;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.vb.ok i{background:var(--teal-l);color:var(--teal)}
+.vb.no i{background:var(--red-l);color:var(--red)}
+.vb small{font-weight:700;font-size:13px;color:var(--ink3);white-space:nowrap}
+.vb.no small{color:var(--red)}
+.vb.ok small{color:var(--teal)}
+.vb.empty{color:#c5c2b9;font-weight:600}
+.csum{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;background:#faf8f3;border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-top:10px;font-size:14.5px}
+.csum b.no{color:var(--red)} .csum b.ok{color:var(--teal)}
+.csum .btn{flex:none}
+.cnote{font-size:13px;color:var(--ink3);margin:8px 2px 0}
+@media (max-width:560px){.stbl td,.stbl th{padding:7px 4px}.stbl input{width:58px}.vb{flex-direction:column;align-items:flex-start;gap:2px}.stbl .tg{display:block;width:max-content;margin:2px 0 0}}
 .result{border-radius:14px;padding:14px 16px;margin:12px 0;font-weight:600}
 .res-hi{background:var(--red-l);border:1px solid #efc3ba}
 .res-mid{background:var(--amber-l);border:1px solid #ecd6a8}
@@ -1069,8 +1102,7 @@ VIEWS.scorer.role='r-coord';
 function scDraw(){
   const b = $('#scbody'); let h='';
   if(scTab==='cut'){
-    h = `<div class="card"><label class="f" style="margin-top:0">검사 종류</label>
-    <div class="seg" id="cutKind"><button data-k="3r" class="on">기초학습(3R's)</button><button data-k="subj">교과학습(G·H형)</button></div><div id="cutForm"></div><div id="cutRes"></div></div>
+    h = `<div class="card"><div class="ctrl" style="margin-top:0"><div><span class="lb">검사 종류</span><div class="seg" id="cutKind"><button data-k="3r" class="on">기초학습(3R's)</button><button data-k="subj">교과학습(G·H형)</button></div></div></div><div id="cutForm"></div><div id="cutRes"></div></div>
     <p class="src">${YEAR}학년도 기초학력 진단검사 도달 기준점수(충남대학교 응용교육측정·평가연구소). 정답 수가 기준점수 이상이면 도달입니다. 교과학습 향상도 검사(A·B·C형)의 기준점수는 포털 [교사업무]-[알림마당]-[자료실]에서 확인하세요.</p>`;
   } else if(scTab==='read'){
     h = `<div class="card"><label class="f" style="margin-top:0">학년</label><div class="seg" id="rdG"><button data-v="low" class="on">저학년(1~3학년) · 18문항</button><button data-v="high">고학년(4~6학년) · 20문항</button></div>
@@ -1122,33 +1154,47 @@ function scDraw(){
     form('tp'); }
 }
 function cutInit(){
-  let kind='3r';
-  const draw=()=>{
-    if(kind==='3r'){
-      $('#cutForm').innerHTML=`<label class="f">검사형</label><select id="cF">${Object.entries(DATA.cut3R).map(([k,v])=>`<option value="${k}">${k} (${v.g})</option>`).join('')}</select>
-      <div id="cIn"></div>`;
-      const inp=()=>{ const f=DATA.cut3R[$('#cF').value]; const fields = f.w===null?[['r','읽기·쓰기'],['m','셈하기']]:[['r','읽기'],['w','쓰기'],['m','셈하기']];
-        $('#cIn').innerHTML = fields.map(([k,l])=>`<label class="f">${l} 정답 수 <span class="muted">(기준 ${f[k]})</span></label><input type="number" data-k="${k}" inputmode="numeric" min="0">`).join('') + (f.note?`<p class="muted">${f.note}</p>`:'');
-        $('#cutRes').innerHTML='';
-        document.querySelectorAll('#cIn input').forEach(x=>x.oninput=res); };
-      const res=()=>{ const f=DATA.cut3R[$('#cF').value]; const rows=[];
-        document.querySelectorAll('#cIn input').forEach(x=>{ if(x.value==='') return; const k=x.dataset.k, ok=+x.value>=f[k]; rows.push(`<li>${({r:f.w===null?'읽기·쓰기':'읽기',w:'쓰기',m:'셈하기'})[k]}: ${x.value}개 → <b style="color:${ok?'var(--teal)':'var(--red)'}">${ok?'도달':'미도달'}</b> (기준 ${f[k]})</li>`); });
-        $('#cutRes').innerHTML = rows.length?`<div class="result res-ok" style="background:#fff"><ul class="clean">${rows.join('')}</ul><span class="sm">미도달 영역만 향상도 검사를 합니다. 향상도 검사는 진단 때와 다른 검사형으로 실시하세요.</span></div>`:''; };
-      $('#cF').onchange=inp; inp();
-    } else {
-      const subj=['국어','사회','수학','과학','영어'];
-      $('#cutForm').innerHTML=`<label class="f">학년·검사형</label><select id="sG"><option value="4">4학년</option><option value="5">5학년</option><option value="6">6학년</option></select> <select id="sT"><option>G</option><option>H</option></select>
-      <div id="sIn"></div>`;
-      const inp=()=>{ const c=DATA.cutSubj[$('#sG').value][$('#sT').value];
-        $('#sIn').innerHTML = subj.map((s,i)=>`<label class="f">${s} 정답 수 <span class="muted">(기준 ${c[i]})</span></label><input type="number" data-i="${i}" inputmode="numeric" min="0">`).join('');
-        $('#cutRes').innerHTML=''; document.querySelectorAll('#sIn input').forEach(x=>x.oninput=res); };
-      const res=()=>{ const c=DATA.cutSubj[$('#sG').value][$('#sT').value]; const rows=[];
-        document.querySelectorAll('#sIn input').forEach(x=>{ if(x.value==='') return; const i=+x.dataset.i, ok=+x.value>=c[i]; rows.push(`<li>${subj[i]}: ${x.value}개 → <b style="color:${ok?'var(--teal)':'var(--red)'}">${ok?'도달':'미도달'}</b> (기준 ${c[i]})</li>`); });
-        $('#cutRes').innerHTML = rows.length?`<div class="result res-ok" style="background:#fff"><ul class="clean">${rows.join('')}</ul><span class="sm">교과학습 진단은 국어·수학이 필수이고 그 밖의 과목은 학교가 선택합니다.</span></div>`:''; };
-      $('#sG').onchange=inp; $('#sT').onchange=inp; inp();
-    }
+  let kind='3r', f3='탄탄1', sg='4', st='G';
+  const SUBJ=[['국어',1],['수학',1],['사회',0],['과학',0],['영어',0]]; // [이름, 필수]
+  const SUBJ_I={국어:0,사회:1,수학:2,과학:3,영어:4}; // cutSubj 배열 순서
+  const segB=(id,list,cur)=>`<div class="seg" id="${id}">${list.map(([v,l])=>`<button data-v="${v}" class="${v===cur?'on':''}">${l}</button>`).join('')}</div>`;
+  const row=(key,name,tag,cut,opt)=>`<tr class="${opt?'opt':''}"><td class="sj">${name}${tag?`<span class="tg${opt?' opt':''}">${tag}</span>`:''}</td><td class="c"><input type="number" inputmode="numeric" min="0" data-key="${key}" data-cut="${cut}" data-name="${name}" aria-label="${name} 정답 수"></td><td class="c ct">${cut}</td><td><span class="vb empty" data-vb="${key}">–</span></td></tr>`;
+  const table=rows=>`<table class="stbl"><thead><tr><th>${kind==='3r'?'영역':'과목'}</th><th class="c">정답 수</th><th class="c">기준</th><th>판정</th></tr></thead><tbody>${rows}</tbody></table>`;
+  const judge=()=>{
+    const ins=[...document.querySelectorAll('#cutForm input')]; const miss=[], pass=[];
+    ins.forEach(x=>{ const vb=document.querySelector(`[data-vb="${x.dataset.key}"]`); const c=+x.dataset.cut;
+      if(x.value===''){ vb.className='vb empty'; vb.innerHTML='–'; return; }
+      const v=+x.value, d=v-c, ok=d>=0; (ok?pass:miss).push(x.dataset.name);
+      vb.className='vb '+(ok?'ok':'no'); vb.innerHTML=`<i>${ok?'도달':'미도달'}</i><small>${ok?(d===0?'기준 딱 맞음':`기준 +${d}`):`${-d}개 부족`}</small>`; });
+    const any=miss.length+pass.length;
+    $('#cutRes').innerHTML = any ? `<div class="csum"><span>${miss.length?`향상도 검사 대상: <b class="no">${miss.join(', ')}</b>`:`<b class="ok">입력한 ${kind==='3r'?'영역':'과목'} 모두 도달</b>`}</span><button class="btn ghost sm" id="cutClr">모두 지우기</button></div>` : '';
+    const clr=$('#cutClr'); if(clr) clr.onclick=()=>{ ins.forEach(x=>x.value=''); judge(); ins[0].focus(); };
   };
-  document.querySelectorAll('#cutKind button').forEach(x=>x.onclick=()=>{kind=x.dataset.k;document.querySelectorAll('#cutKind button').forEach(y=>y.classList.toggle('on',y===x));$('#cutRes').innerHTML='';draw();});
+  const bind=()=>{
+    const ins=[...document.querySelectorAll('#cutForm input')];
+    ins.forEach((x,i)=>{ x.oninput=judge; x.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); (ins[i+1]||x).focus(); if(ins[i+1]) ins[i+1].select(); } }; });
+    $('#cutRes').innerHTML='';
+  };
+  const draw=(keep)=>{
+    const saved={}; if(keep) document.querySelectorAll('#cutForm input').forEach(x=>saved[x.dataset.key]=x.value);
+    if(kind==='3r'){
+      const f=DATA.cut3R[f3];
+      const rows = f.w===null ? row('r','읽기·쓰기','합산',f.r)+row('m','셈하기','',f.m) : row('r','읽기','',f.r)+row('w','쓰기','',f.w)+row('m','셈하기','',f.m);
+      $('#cutForm').innerHTML=`<div class="ctrl"><div><span class="lb">검사형</span>${segB('cF',Object.entries(DATA.cut3R).map(([k,v])=>[k,`${k}<small>${v.g}</small>`]),f3)}</div></div>
+        ${table(rows)}<p class="cnote">미도달 영역만 향상도 검사를 합니다. 향상도 검사는 진단 때와 다른 검사형으로 실시하세요.${f.w===null?' 튼튼은 읽기·쓰기를 합산해 판정합니다.':''}</p>`;
+      document.querySelectorAll('#cF button').forEach(b=>b.onclick=()=>{ f3=b.dataset.v; draw(true); });
+    } else {
+      const c=DATA.cutSubj[sg][st];
+      const rows = SUBJ.map(([n,req])=>row('s'+SUBJ_I[n],n,req?'필수':'선택',c[SUBJ_I[n]],!req)).join('');
+      $('#cutForm').innerHTML=`<div class="ctrl"><div><span class="lb">학년</span>${segB('sG',[['4','4학년'],['5','5학년'],['6','6학년']],sg)}</div><div><span class="lb">검사형</span>${segB('sT',[['G','G형'],['H','H형']],st)}</div></div>
+        ${table(rows)}<p class="cnote">교과학습 진단은 국어·수학이 필수이고, 나머지 과목은 학교가 고릅니다.</p>`;
+      document.querySelectorAll('#sG button').forEach(b=>b.onclick=()=>{ sg=b.dataset.v; draw(true); });
+      document.querySelectorAll('#sT button').forEach(b=>b.onclick=()=>{ st=b.dataset.v; draw(true); });
+    }
+    bind();
+    if(keep){ document.querySelectorAll('#cutForm input').forEach(x=>{ if(saved[x.dataset.key]) x.value=saved[x.dataset.key]; }); judge(); }
+  };
+  document.querySelectorAll('#cutKind button').forEach(x=>x.onclick=()=>{kind=x.dataset.k;document.querySelectorAll('#cutKind button').forEach(y=>y.classList.toggle('on',y===x));draw();});
   draw();
 }
 AFTER.scorer = ()=>{ document.querySelectorAll('#sctab button').forEach(b=>{ b.classList.toggle('on',b.dataset.t===scTab); b.onclick=()=>{ scTab=b.dataset.t; document.querySelectorAll('#sctab button').forEach(x=>x.classList.toggle('on',x===b)); scDraw(); }; }); scDraw(); };
