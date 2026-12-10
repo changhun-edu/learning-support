@@ -2148,10 +2148,14 @@ document.addEventListener('click', e=>{ if(e.target.closest('#homeSr')) SR.show(
 
 /* ===== 시작: 뒤로가기로 사이트를 벗어나지 않도록 가드 상태를 하나 둠 ===== */
 (function start(){
-  const saved = store('lsg-view');
+  /* 주소에 ?q=검색어 가 있으면(학교 연장통 검색에서 넘어온 경우) 첫 화면에서 그 말로 검색 창을 엽니다 */
+  const sp = new URLSearchParams(location.search), q0 = (sp.get('q')||'').trim();
+  if(sp.has('q')){ sp.delete('q'); const rest = sp.toString(); history.replaceState(null, '', location.pathname + (rest?'?'+rest:'')); }
+  const saved = q0 ? 'home' : store('lsg-view');
   history.replaceState({guard:true}, '', location.pathname + location.search);
   history.pushState({v: saved||'home'}, '', location.pathname + location.search);
   go(saved||'home', false);
+  if(q0){ SR.show(); $('#srIn').value = q0.slice(0,60); srDraw(); }
 })();
 </script>
 </body>
